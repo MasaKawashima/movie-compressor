@@ -368,6 +368,19 @@ def missing_sensors():
     return 'U13 and U24 missing: reported by name, ERR on, still running'
 
 
+def main_board_only():  # before the sensor board is attached
+    b = Board(dead=range(8, 16), motion=spin)
+    b.run(3.1)
+    b.uart.clear()
+    b.run(1.5)
+    f = [parse(x) for x in frames(b.uart)]
+    err = f[-1]['yaw'] - f[0]['yaw'] - 90
+    assert len(f) > 290 and abs(err) < 0.1, (len(f), err)
+    info = b.type('info\r')
+    assert 'sensors 8/16 sync' in info and 'oooooooo xxxxxxxx' in info, info
+    return f'8 of 16 sensors, 90 deg turn error {err:+.3f} deg'
+
+
 def data_ready_dies():
     b = Board(motion=lambda t: ((0, 0, 30 if t >= 3.1 else 0), (0, 0, 1)))
     b.run(3.1)
@@ -414,7 +427,7 @@ def boot():
     return 'option bytes set once; "dfu" and the button enter the ROM bootloader'
 
 
-SCENARIOS = [normal, turns_calibration, settings_saved, missing_sensors, data_ready_dies, no_lock, boot]
+SCENARIOS = [normal, turns_calibration, settings_saved, missing_sensors, main_board_only, data_ready_dies, no_lock, boot]
 
 
 def attempt(f):

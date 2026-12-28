@@ -6,7 +6,7 @@
 	(paper "A2")
 	(title_block
 		(title "Robot IMU (16x LSM6DSV16X + STM32G431)")
-		(rev "0.1")
+		(rev "0.2")
 	)
 	(lib_symbols
 		(symbol "MCU_ST_STM32G4:STM32G431CBTx"

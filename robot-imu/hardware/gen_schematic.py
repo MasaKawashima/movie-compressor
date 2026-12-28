@@ -249,7 +249,7 @@ def main():
                          FONT + [["justify", "left" if rot in (0, 90) else "right"]], ["uuid", Q(uid(f"l{ref}.{num}"))]])
     sch = ["kicad_sch", ["version", "20250114"], ["generator", Q("gen_schematic")], ["generator_version", Q("9.0")],
            ["uuid", Q(root)], ["paper", Q("A2")],
-           ["title_block", ["title", Q("Robot IMU (16x LSM6DSV16X + STM32G431)")], ["rev", Q("0.1")]],
+           ["title_block", ["title", Q("Robot IMU (16x LSM6DSV16X + STM32G431)")], ["rev", Q("0.2")]],
            ["lib_symbols", *libsyms.values()], *body,
            ["sheet_instances", ["path", Q("/"), ["page", Q("1")]]], ["embedded_fonts", "no"]]
     OUT.write_text(dump(sch) + "\n")
