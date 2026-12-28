@@ -128,9 +128,9 @@ cmake -S firmware -B build-fw -DCMAKE_TOOLCHAIN_FILE=$PWD/firmware/arm-none-eabi
 cmake --build build-fw          # gcc-arm-none-eabi が必要。依存ライブラリは自動で取得する
 ```
 
-- 初回はSWDで `build-fw/robot_imu.bin` を0x08000000に書く
-- 2回目以降はUSBでもよい。ボタンを押しながら電源を入れるか `dfu` を打ち、`dfu-util -a 0 -s 0x08000000:leave -D build-fw/robot_imu.bin`
-- 初回起動時にオプションバイト `nSWBOOT0=0` を自分で書き、一度リセットする
+- 初回: 新品のSTM32はUSBをつなぐだけでブートローダに入るはず (PB8がHighのため。実機では未確認)。STM32CubeProgrammerのUSB接続か下の `dfu-util` で `build-fw/robot_imu.bin` を0x08000000に書く。だめならSWD (J5) で書く。SWDでも電源はUSBから入れる
+- **初回だけ、STM32CubeProgrammerのOption Bytesで `nSWBOOT0` のチェックを外して書く。** 外さないと電源を入れ直すたびにブートローダに戻り、ファームが動かない。`dfu-util` なら `:leave` でファームが起動し、自分で書き換えるので不要
+- 2回目以降は、ボタンを押しながら電源を入れるか `dfu` を打ち、`dfu-util -a 0 -s 0x08000000:leave -D build-fw/robot_imu.bin`
 
 ## 使うときの注意
 
