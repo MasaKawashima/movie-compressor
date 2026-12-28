@@ -3,6 +3,7 @@
 #include <cstring>
 
 #include "board.hpp"
+#include "lsm6dsv16x.hpp"
 #include "rimu/protocol.hpp"
 
 struct Settings {
@@ -15,7 +16,7 @@ struct Settings {
 
   uint16_t computeCrc() const { return rimu::crc16(reinterpret_cast<const uint8_t*>(this), offsetof(Settings, crc)); }
   bool sane() const {
-    return scale_z > 0.9f && scale_z < 1.1f && can_base <= 0x7F0 && rate_hz >= 1 && rate_hz <= 1000 && 1000 % rate_hz == 0;
+    return scale_z > 0.9f && scale_z < 1.1f && can_base <= 0x7F0 && rate_hz >= 1 && rate_hz <= lsm::kRate && lsm::kRate % rate_hz == 0;
   }
   static Settings load() {
     Settings s;

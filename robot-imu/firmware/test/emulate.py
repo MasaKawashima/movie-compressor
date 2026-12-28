@@ -21,6 +21,7 @@ RCC, FLASHR, GPIOA, GPIOB = 0x40021000, 0x40022000, 0x48000000, 0x48000400
 SPI = {0x40013000: 0, 0x40003800: 8}
 TIM1, TIM2, USART2, FDCAN, CANRAM, BKP0R = 0x40012C00, 0x40000000, 0x40004400, 0x40006400, 0x4000A400, 0x40002500
 CS = [('A', 4), ('B', 0), ('B', 1), ('B', 2), ('B', 10), ('B', 11), ('B', 12), ('A', 15)]
+PERIOD = 1250  # us: 800 Hz
 OPTR_FACTORY = 0xFFEFF8AA
 G = 9.80665
 
@@ -52,13 +53,14 @@ class Sensor:
     def sample_no(self):
         b = self.board
         if self.mode() == 3:
-            return int(b.t // 1000) if b.reference() and b.lock and self.reg[0x06] == 80 else -1
-        return int(b.t * self.clock // 1000) if self.mode() == 1 else -1
+            return int(b.t // PERIOD) if b.reference() and b.lock and self.reg[0x06] == 64 else -1
+        return int(b.t * self.clock // PERIOD) if self.mode() == 1 else -1
 
     def ready(self):
         return self.alive and self.sample_no() > self.read_at and self.reg[0x0D] & 2
 
     def latch(self):
+        assert self.reg[0x62] == 2 and self.reg[0x11] & 15 == 9, 'not the 800 Hz rate'
         rate, acc = self.board.motion(self.board.t * 1e-6)
         assert self.reg[0x15] == 4 and self.reg[0x17] == 3, 'full scale not configured'
         gyro = (np.array(rate) * self.sign + self.bias + self.rng.normal(0, 0.06, 3)) / 0.070
@@ -385,7 +387,7 @@ def no_lock():
     b = Board(lock=False)
     b.run(3.4)
     info = b.type('info\r')
-    assert 'sensors 16/16 FREE-RUNNING 1000Hz' in info and 'calibrated yaw' in info, info
+    assert 'sensors 16/16 FREE-RUNNING 800Hz' in info and 'calibrated yaw' in info, info
     assert not b.reference() and b.led & 2
     return 'sensors ignore the reference: falls back to free-running, IMU_SYNC released'
 

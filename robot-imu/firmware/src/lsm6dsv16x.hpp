@@ -18,7 +18,10 @@ constexpr float kGyroLsb = 0.070f * rimu::kDeg;      // +-2000 dps
 constexpr float kAccelLsb = 0.488e-3f * rimu::kGravity;  // +-16 g
 
 // ODR-triggered mode: the reference on INT2 runs at kRate / kSamplesPerRef = 12.5 Hz.
-constexpr int kRate = 1000, kSamplesPerRef = 80;
+// AN5763 table 15, ODR code 1001: nominal 800 Hz, at least 32 samples and 40 ms per reference period.
+// 64 samples in 80 ms keep both margins and ask for exactly the nominal rate.
+constexpr int kRate = 800, kSamplesPerRef = 64;
+static_assert(kSamplesPerRef >= 32 && kSamplesPerRef * 1000 / kRate >= 40);
 
 enum class Mode : uint8_t { kTriggered = 3, kFreeRunning = 1 };  // OP_MODE_XL / OP_MODE_G values (1 = high-accuracy ODR)
 
@@ -50,9 +53,9 @@ class Array {
   void start(Mode mode) {
     writeAll(CTRL1, 0), writeAll(CTRL2, 0);
     bus_.delayUs(1000);
-    writeAll(HAODR_CFG, 0x01);  // 1000 Hz rate family
+    writeAll(HAODR_CFG, 0x02);  // 800 Hz rate family
     writeAll(ODR_TRIG_CFG, mode == Mode::kTriggered ? kSamplesPerRef : 0);
-    const uint8_t ctrl = static_cast<uint8_t>(static_cast<uint8_t>(mode) << 4 | 0x9);  // 0x9 = 1000 Hz
+    const uint8_t ctrl = static_cast<uint8_t>(static_cast<uint8_t>(mode) << 4 | 0x9);  // 0x9 = 800 Hz
     writeAll(CTRL1, ctrl), writeAll(CTRL2, ctrl);
   }
 

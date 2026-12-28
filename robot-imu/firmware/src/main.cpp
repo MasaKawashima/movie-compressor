@@ -110,7 +110,7 @@ void command(Port& p, char* s) {
     return p.print("scale_z %d ppm, \"save\" to keep\r\n", static_cast<int>(lroundf(settings.scale_z * 1e6f)));
   } else if (is("rate") && arg) {
     next.rate_hz = static_cast<uint16_t>(std::atoi(arg));
-    if (!next.sane()) return p.print("error: rate must divide 1000\r\n");
+    if (!next.sane()) return p.print("error: rate must divide %d\r\n", lsm::kRate);
     settings = next;
   } else if (is("id") && arg) {
     next.can_base = static_cast<uint16_t>(std::strtoul(arg, nullptr, 16));
@@ -205,7 +205,8 @@ void startImus() {
   board::syncOutput(true);
   countDataReady(500000);  // gyro start-up and lock to the reference
   const int n = countDataReady(200000);
-  synced = n >= 196 && n <= 204;
+  constexpr int kExpected = lsm::kRate / 5;
+  synced = n >= kExpected - 4 && n <= kExpected + 4;
   if (synced) return;
   board::syncOutput(false);
   imus.reset();
