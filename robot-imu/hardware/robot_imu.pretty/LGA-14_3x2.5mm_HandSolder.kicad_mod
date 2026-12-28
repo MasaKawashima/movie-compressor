@@ -1,0 +1,210 @@
+(footprint "LGA-14_3x2.5mm_HandSolder"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "LGA, 14 Pin (https://www.st.com/resource/en/datasheet/lsm6ds3tr-c.pdf), generated with kicad-footprint-generator ipc_noLead_generator.py")
+	(tags "LGA NoLead")
+	(property "Reference" "REF**"
+		(at 0 -2.2 0)
+		(layer "F.SilkS")
+		(uuid "7cc04113-aa78-4bc1-add9-90a602917f5d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
+		(at 0 2.2 0)
+		(layer "F.Fab")
+		(uuid "f2681ddb-ec67-46d4-90eb-329ca71586e0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "80bdcd44-5571-4b89-b7d0-65489fb604fe")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "340c7c63-1a7a-4e1f-ae8a-60a308a09456")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -1.75 -1.55)
+		(end -1.6 -1.55)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "edf63a62-ed59-421e-a20c-55bc03f5ad50")
+	)
+	(fp_rect
+		(start -2.35 -2.1)
+		(end 2.35 2.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ba50b529-6c50-43f0-a527-5c63249bf770")
+	)
+	(fp_poly
+		(pts
+			(xy -0.875 -1.25) (xy 1.5 -1.25) (xy 1.5 1.25) (xy -1.5 1.25) (xy -1.5 -0.625)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "af67ae34-45ac-4d72-9c5c-d910dec71aa4")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "b329f2fb-359f-45cc-a5e5-3f06f8d91e63")
+		(effects
+			(font
+				(size 0.75 0.75)
+				(thickness 0.11)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.3875 -0.75)
+		(size 1.075 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "8a923731-55de-42fb-abd3-9aafb51e7e3d")
+	)
+	(pad "2" smd roundrect
+		(at -1.3875 -0.25)
+		(size 1.075 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "7b7e68c5-c54b-4148-bc22-3d65f9f57ffe")
+	)
+	(pad "3" smd roundrect
+		(at -1.3875 0.25)
+		(size 1.075 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "dcf01cfe-364a-444a-8721-45eec5f9a813")
+	)
+	(pad "4" smd roundrect
+		(at -1.3875 0.75)
+		(size 1.075 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "623d545e-5c22-4e74-80cc-7fa25662019d")
+	)
+	(pad "5" smd roundrect
+		(at -0.5 1.1375)
+		(size 0.35 1.075)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "bbd14804-074d-4829-b85e-addc40089d58")
+	)
+	(pad "6" smd roundrect
+		(at 0 1.1375)
+		(size 0.35 1.075)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "90b867d0-9686-4593-a4b4-5cf21157bd80")
+	)
+	(pad "7" smd roundrect
+		(at 0.5 1.1375)
+		(size 0.35 1.075)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "b2a54b78-956e-463e-b0a1-35143af59829")
+	)
+	(pad "8" smd roundrect
+		(at 1.3875 0.75)
+		(size 1.075 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "de6ae2ad-7efd-44ad-bea8-653862fa0376")
+	)
+	(pad "9" smd roundrect
+		(at 1.3875 0.25)
+		(size 1.075 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "fd3e7247-8fa6-42b6-9bc5-42714c095ad4")
+	)
+	(pad "10" smd roundrect
+		(at 1.3875 -0.25)
+		(size 1.075 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "2ce52c71-3115-4d24-a836-a4863c07f3a8")
+	)
+	(pad "11" smd roundrect
+		(at 1.3875 -0.75)
+		(size 1.075 0.35)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "e03343c7-937d-4b57-994b-66ad36c47714")
+	)
+	(pad "12" smd roundrect
+		(at 0.5 -1.1375)
+		(size 0.35 1.075)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "1e945cd0-b2c0-4c71-bf4d-ef4e91bc91b7")
+	)
+	(pad "13" smd roundrect
+		(at 0 -1.1375)
+		(size 0.35 1.075)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "d1a91394-1718-4791-9fad-f552c7891422")
+	)
+	(pad "14" smd roundrect
+		(at -0.5 -1.1375)
+		(size 0.35 1.075)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "d1649e71-e979-45a9-8f5b-6d390335f12c")
+	)
+	(embedded_fonts no)
+	(model "${KICAD9_3DMODEL_DIR}/Package_LGA.3dshapes/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

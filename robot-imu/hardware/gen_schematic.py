@@ -4,11 +4,11 @@
 Edit PARTS and re-run; connections are global labels placed on each pin.
 """
 import re
-import sys
+import os
 import uuid
 from pathlib import Path
 
-LIB = Path(sys.argv[1] if len(sys.argv) > 1 else "/usr/share/kicad/symbols")
+LIB = Path(os.environ.get("KICAD_SYMBOLS", "/usr/share/kicad/symbols"))
 OUT = Path(__file__).with_name("robot_imu.kicad_sch")
 NS = uuid.UUID("5b0f6a52-6f0e-4c1c-9a57-2f1f0f3b6c11")
 uid = lambda s: str(uuid.uuid5(NS, s))
@@ -78,12 +78,13 @@ def pins(sym):
             for p in u:
                 if isinstance(p, list) and p[0] == "pin":
                     g = {i[0]: i for i in p if isinstance(i, list)}
-                    yield g["number"][1], *(float(v) for v in g["at"][1:4]), p[1]
+                    yield g["number"][1], *(float(v) for v in g["at"][1:4]), p[1], g["name"][1]
 
 
 # ---- circuit: ref: (symbol, value, footprint, LCSC, (x, y) mm, {pin: net}) ----
 R, C = "Resistor_SMD:R_0603_1608Metric", "Capacitor_SMD:C_0603_1608Metric"
 C10 = "Capacitor_SMD:C_0805_2012Metric"
+R04, C04 = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric"
 SOT5 = "Package_TO_SOT_SMD:SOT-23-5"
 GH = "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
 GHS = "Connector_Generic_MountingPin:Conn_01x04_MountingPin"
@@ -104,7 +105,7 @@ PARTS = {
         "42": "BTN", "45": "CAN_RX", "46": "CAN_TX"}),
     "U3": ("Interface_CAN_LIN:TCAN334G", "TCAN334GDR", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", "C189939", (320, 115), {
         "1": "CAN_TX", "4": "CAN_RX", "5": "GND", "8": "GND", "3": "3V3", "2": "GND", "7": "CANH", "6": "CANL"}),
-    "U4": ("Regulator_Linear:TLV75533PDBV", "TLV75533PDBVR", SOT5, "C404027", (90, 45),
+    "U4": ("Regulator_Linear:LP5907MFX-3.3", "LP5907MFX-3.3/NOPB", SOT5, "C80670", (90, 45),
            {"1": "5V_SYS", "2": "GND", "3": "5V_SYS", "5": "3V3"}),
     "U5": ("Regulator_Linear:LP5907MFX-3.3", "LP5907MFX-3.3/NOPB", SOT5, "C80670", (90, 80),
            {"1": "5V_SYS", "2": "GND", "3": "5V_SYS", "5": "3V3_IMU"}),
@@ -147,15 +148,15 @@ bank("R", "Device:R", R, 170, 238, [
     ("120", "C22787", "UART_TX_MCU", "UART_TX"), ("120", "C22787", "UART_RX_MCU", "UART_RX"),
     ("5.1k", "C23186", "CC1", "GND"), ("5.1k", "C23186", "CC2", "GND"),
     ("1k", "C21190", "LED_STAT", "LED_STAT_A"), ("1k", "C21190", "LED_ERR", "LED_ERR_A")], 7)
-U100, U1, U10 = ("100n", "C14663"), ("1u", "C15849"), ("10u", "C15850")
-bank("C", "Device:C", C, 25, 105, [
+U100, U1, U10 = ("100n", "C1525"), ("1u", "C52923"), ("10u", "C15850")
+bank("C", "Device:C", C04, 25, 105, [
     (*U10, "5V_SYS", "GND"), (*U1, "5V_SYS", "GND"), (*U10, "3V3", "GND"), (*U1, "3V3_IMU", "GND"),
     (*U100, "3V3_IMU", "GND"), (*U100, "3V3", "GND"), (*U100, "3V3", "GND"), (*U100, "3V3", "GND"),
     (*U100, "3V3", "GND"), (*U1, "3V3", "GND"), (*U100, "3V3", "GND"), (*U100, "3V3", "GND"),
-    (*U100, "NRST", "GND"), ("12p", "C1642", "OSC_IN", "GND"), ("12p", "C1642", "OSC_OUT", "GND")], 5)
+    (*U100, "NRST", "GND"), ("12p", "C1547", "OSC_IN", "GND"), ("12p", "C1547", "OSC_OUT", "GND")], 5)
 
 # 16 sensors: U10-U17 on the top side, U20-U27 on the bottom side (z axis reversed)
-LGA = "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
+LGA = "robot_imu:LGA-14_3x2.5mm_HandSolder"  # stock LGA-14, pads 0.45 mm longer outwards
 for i in range(16):
     side, k = "TB"[i // 8], i % 8
     ref, x, y = f"U{10 + 10 * (i // 8) + k}", 40 + 66 * k, 300 + 58 * (i // 8)
@@ -163,10 +164,10 @@ for i in range(16):
         "1": f"MISO_{side}", "14": f"MOSI_{side}", "13": f"SCK_{side}", "12": f"CS{k}", "9": f"SYNC{i}",
         "2": "GND", "3": "GND", "6": "GND", "7": "GND", "5": "3V3_IMU", "8": "3V3_IMU",
         **({"4": "IMU_INT"} if i == 0 else {})})
-    PARTS[f"C{20 + i}"] = ("Device:C", "100n", C, "C14663", (x + 27, y), {"1": "3V3_IMU", "2": "GND"})
+    PARTS[f"C{20 + i}"] = ("Device:C", "100n", C04, "C1525", (x + 27, y), {"1": "3V3_IMU", "2": "GND"})
     # INT2 is an output until ODR-triggered mode is configured; the resistor limits contention
-    PARTS[f"RS{i + 1}"] = ("Device:R", "1k", R, "C21190", (x + 27, y + 29), {"1": "IMU_SYNC", "2": f"SYNC{i}"})
-bank("RP", "Device:R", R, 420, 60, [("10k", "C25804", "3V3_IMU", f"CS{k}") for k in range(8)], 4)
+    PARTS[f"RS{i + 1}"] = ("Device:R", "1k", R04, "C11702", (x + 27, y + 29), {"1": "IMU_SYNC", "2": f"SYNC{i}"})
+bank("RP", "Device:R", R04, 420, 60, [("10k", "C25744", "3V3_IMU", f"CS{k}") for k in range(8)], 4)
 for i, net in enumerate(["5V_BUS", "5V_UART", "VBUS", "5V_SYS", "GND"]):
     PARTS[f"#FLG{i + 1}"] = ("power:PWR_FLAG", "PWR_FLAG", "", "", (30 + 20 * i, 20), {"1": net})
 
@@ -219,7 +220,7 @@ def main():
             inst.append(["pin", Q(num), ["uuid", Q(uid(f"{ref}.{num}"))]])
         inst.append(["instances", ["project", Q("robot_imu"), ["path", Q(f"/{root}"), ["reference", Q(ref)], ["unit", "1"]]]])
         body.append(inst)
-        for num, px, py, ang, kind in plist:
+        for num, px, py, ang, kind, _ in plist:
             ax, ay = round(x + px, 2), round(y - py, 2)
             net = nets.get(num)
             if (ax, ay, net) in seen:      # stacked pins share one label
