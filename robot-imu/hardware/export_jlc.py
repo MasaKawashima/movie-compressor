@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write JLCPCB Economic PCBA files to hardware/fab/: gerbers.zip, bom.csv, cpl.csv, hand_solder.csv."""
+"""Write JLCPCB Standard PCBA files to hardware/fab/: gerbers.zip, bom.csv, cpl.csv, hand_solder.csv."""
 import csv
 import shutil
 import subprocess
@@ -18,6 +18,7 @@ LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Ma
 # Measured by overlaying the pads of the EasyEDA/LCSC library footprint, 2026-12-28. Any other part number
 # of the same package may need different values.
 JLC = {
+    "C5267406": (180, 0, 0),     # U10-U27 LSM6DSV16X
     "C529355": (270, 0, 0),      # U1 STM32G431CBT6
     "C189939": (270, 0, 0),      # U3 TCAN334GDR
     "C80670": (180, 0, 0),       # U4, U5 LP5907
@@ -49,13 +50,15 @@ def main():
     smt, hand, value, cpl = defaultdict(list), defaultdict(list), {}, []
     board = pcbnew.LoadBoard(str(PCB))
     for fp in sorted(board.GetFootprints(), key=lambda f: f.GetReference()):
+        if fp.GetAttributes() & pcbnew.FP_BOARD_ONLY:  # universal boards, fiducials
+            continue
         ref, lcsc = fp.GetReference(), fp.GetFieldText("LCSC")
         key = (fp.GetFPIDAsString().split(":")[1], lcsc)
         value[key] = value.get(key, fp.GetValue())
-        if ref[0] in "UJ" and fp.IsExcludedFromPosFiles():
+        if ref[0] == "J" and ref != "JP1" and not lcsc:
             hand[key].append(ref)
         elif lcsc:
-            assert not fp.IsFlipped(), f"{ref}: Economic assembly is single-sided"
+            assert not fp.IsFlipped(), f"{ref}: the design is single-sided"
             smt[key].append(ref)
             turn, x, y = JLC.get(lcsc, (0, 0, 0))
             p = fp.GetPosition() + rotated(x, y, fp.GetOrientation())

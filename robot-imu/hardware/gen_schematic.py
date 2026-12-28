@@ -97,7 +97,7 @@ PARTS = {
         "19": "GND", "23": "GND", "35": "GND", "47": "GND",
         "5": "OSC_IN", "6": "OSC_OUT", "7": "NRST",
         "10": "UART_TX_MCU", "11": "UART_RX_MCU",
-        # SPI1 = top sensors, SPI2 = bottom sensors; each CS selects one of each, read in parallel by DMA
+        # SPI1 = main board sensors, SPI2 = sensor board (through J6); each CS selects one of each, read in parallel by DMA
         "13": "SCK_T", "14": "MISO_T", "15": "MOSI_T", "27": "SCK_B", "28": "MISO_B", "29": "MOSI_B",
         "12": "CS0", "16": "CS1", "17": "CS2", "18": "CS3", "22": "CS4", "25": "CS5", "26": "CS6", "39": "CS7",
         "30": "IMU_SYNC", "44": "IMU_INT", "8": "LED_STAT", "9": "LED_ERR",
@@ -133,8 +133,20 @@ PARTS = {
     "JP1": ("Jumper:SolderJumper_2_Open", "CAN_TERM", "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", "", (320, 185),
             {"1": "CANH", "2": "TERM"}),
 }
-for i in range(1, 5):
-    PARTS[f"H{i}"] = ("Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", "", (420 + 15 * i, 200), {})
+for i in range(1, 17):  # H1-4 main, H5-8 sensor board, H9-16 universal boards
+    PARTS[f"H{i}"] = ("Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", "",
+                      (435 + 15 * ((i - 1) % 8), 200 + 20 * ((i - 1) // 8)), {})
+
+# Board-to-board header. The sensor board hangs under the main board, turned over about the x axis, so its
+# header is upside down: J6 pin n meets J7 pin 16 - n (odd) or 18 - n (even). Nets named B_* are on the sensor board.
+HDR = {1: "GND", 2: "3V3_IMU", 3: "MISO_B", 4: "IMU_SYNC", 5: "MOSI_B", 6: "CS0", 7: "GND", 8: "CS1",
+       9: "SCK_B", 10: "CS2", 11: "GND", 12: "CS3", 13: "CS7", 14: "CS4", 15: "CS6", 16: "CS5"}
+ON_B = lambda net: {"3V3_IMU": "B_3V3", "IMU_SYNC": "B_SYNC"}.get(net, "B_" + net.removesuffix("_B"))
+HDR_FP = "Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical"
+PARTS["J6"] = ("Connector_Generic:Conn_02x08_Odd_Even", "TO SENSOR BOARD", HDR_FP, "", (470, 120),
+               {str(n): net for n, net in HDR.items()})
+PARTS["J7"] = ("Connector_Generic:Conn_02x08_Odd_Even", "TO MAIN BOARD", HDR_FP, "", (535, 120),
+               {str((16 if n % 2 else 18) - n): ON_B(net) for n, net in HDR.items()})
 
 
 def bank(prefix, sym, fp, x0, y0, items, cols):
@@ -155,20 +167,22 @@ bank("C", "Device:C", C04, 25, 105, [
     (*U100, "3V3", "GND"), (*U1, "3V3", "GND"), (*U100, "3V3", "GND"), (*U100, "3V3", "GND"),
     (*U100, "NRST", "GND"), ("12p", "C1547", "OSC_IN", "GND"), ("12p", "C1547", "OSC_OUT", "GND")], 5)
 
-# 16 sensors: U10-U17 on the top side, U20-U27 on the bottom side (z axis reversed)
-LGA = "robot_imu:LGA-14_3x2.5mm_HandSolder"  # stock LGA-14, pads 0.45 mm longer outwards
+# 16 sensors: U10-U17 on the main board, U20-U27 on the sensor board (z axis reversed once stacked)
+LGA = "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 for i in range(16):
     side, k = "TB"[i // 8], i % 8
+    on = ON_B if side == "B" else lambda net: net
     ref, x, y = f"U{10 + 10 * (i // 8) + k}", 40 + 66 * k, 300 + 58 * (i // 8)
     PARTS[ref] = ("Sensor_Motion:LSM6DSM", "LSM6DSV16XTR", LGA, "C5267406", (x, y), {
-        "1": f"MISO_{side}", "14": f"MOSI_{side}", "13": f"SCK_{side}", "12": f"CS{k}", "9": f"SYNC{i}",
-        "2": "GND", "3": "GND", "6": "GND", "7": "GND", "5": "3V3_IMU", "8": "3V3_IMU",
+        "1": on(f"MISO_{side}"), "14": on(f"MOSI_{side}"), "13": on(f"SCK_{side}"), "12": on(f"CS{k}"), "9": f"SYNC{i}",
+        **{p: on("GND") for p in "2367"}, "5": on("3V3_IMU"), "8": on("3V3_IMU"),
         **({"4": "IMU_INT"} if i == 0 else {})})
-    PARTS[f"C{20 + i}"] = ("Device:C", "100n", C04, "C1525", (x + 27, y), {"1": "3V3_IMU", "2": "GND"})
+    PARTS[f"C{20 + i}"] = ("Device:C", "100n", C04, "C1525", (x + 27, y), {"1": on("3V3_IMU"), "2": on("GND")})
     # INT2 is an output until ODR-triggered mode is configured; the resistor limits contention
-    PARTS[f"RS{i + 1}"] = ("Device:R", "1k", R04, "C11702", (x + 27, y + 29), {"1": "IMU_SYNC", "2": f"SYNC{i}"})
+    PARTS[f"RS{i + 1}"] = ("Device:R", "1k", R04, "C11702", (x + 27, y + 29), {"1": on("IMU_SYNC"), "2": f"SYNC{i}"})
+PARTS["C36"] = ("Device:C", "1u", C04, "C52923", (560, 358), {"1": "B_3V3", "2": "B_GND"})
 bank("RP", "Device:R", R04, 420, 60, [("10k", "C25744", "3V3_IMU", f"CS{k}") for k in range(8)], 4)
-for i, net in enumerate(["5V_BUS", "5V_UART", "VBUS", "5V_SYS", "GND"]):
+for i, net in enumerate(["5V_BUS", "5V_UART", "VBUS", "5V_SYS", "GND", "B_3V3", "B_GND"]):
     PARTS[f"#FLG{i + 1}"] = ("power:PWR_FLAG", "PWR_FLAG", "", "", (30 + 20 * i, 20), {"1": net})
 
 CANTVS = parse('''(symbol "robot_imu:PESD2CAN" (pin_names (offset 0.5)) (exclude_from_sim no) (in_bom yes) (on_board yes)

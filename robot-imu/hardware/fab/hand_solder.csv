@@ -1,4 +1,3 @@
 Comment,Designator,Footprint,LCSC,Qty
 SWD,J5,PinHeader_1x05_P2.54mm_Vertical,,1
-CAN_TERM,JP1,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,1
-LSM6DSV16XTR,"U10,U11,U12,U13,U14,U15,U16,U17,U20,U21,U22,U23,U24,U25,U26,U27",LGA-14_3x2.5mm_HandSolder,C5267406,16
+TO SENSOR BOARD,"J6,J7",PinHeader_2x08_P2.54mm_Vertical,,2

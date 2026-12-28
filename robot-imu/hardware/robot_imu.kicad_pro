@@ -367,6 +367,10 @@
       {
         "netclass": "USB5V",
         "pattern": "VBUS"
+      },
+      {
+        "netclass": "3V3",
+        "pattern": "B_3V3"
       }
     ]
   },

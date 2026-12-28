@@ -4676,6 +4676,554 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_02x08_Odd_Even"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 1.27 10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_02x08_Odd_Even"
+				(at 1.27 -12.7 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_2x??_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Conn_02x08_Odd_Even_1_1"
+				(rectangle
+					(start -1.27 8.89)
+					(end 3.81 -11.43)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -10.033)
+					(end 0 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 7.747)
+					(end 2.54 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 5.207)
+					(end 2.54 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 2.667)
+					(end 2.54 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 0.127)
+					(end 2.54 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -2.413)
+					(end 2.54 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -4.953)
+					(end 2.54 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -7.493)
+					(end 2.54 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.81 -10.033)
+					(end 2.54 -10.287)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -10.16 0)
+					(length 3.81)
+					(name "Pin_15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 7.62 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 3.81)
+					(name "Pin_8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 3.81)
+					(name "Pin_10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -5.08 180)
+					(length 3.81)
+					(name "Pin_12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -7.62 180)
+					(length 3.81)
+					(name "Pin_14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -10.16 180)
+					(length 3.81)
+					(name "Pin_16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -8508,6 +9056,1308 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 495.3 199.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "2f29c41e-6d7d-522a-9b0b-6e13fb889fb0")
+		(property "Reference" "H5"
+			(at 495.3 191.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 495.3 206.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 495.3 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 495.3 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 495.3 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 510.54 199.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "a72cfc91-4922-53f8-8670-88fb4e93f3d6")
+		(property "Reference" "H6"
+			(at 510.54 191.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 510.54 206.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 510.54 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 510.54 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 510.54 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 524.51 199.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "52f8900d-9fbc-51a9-a750-90b45830ad72")
+		(property "Reference" "H7"
+			(at 524.51 191.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 524.51 206.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 524.51 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 524.51 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 524.51 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 539.75 199.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "27fb9878-0f51-5050-ba5e-3dd24ede7032")
+		(property "Reference" "H8"
+			(at 539.75 191.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 539.75 206.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 539.75 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 539.75 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 539.75 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 435.61 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "a7d98858-8dfe-53ac-ae95-89a711fa6473")
+		(property "Reference" "H9"
+			(at 435.61 212.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 435.61 227.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 435.61 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 435.61 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 435.61 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 449.58 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "70497c60-0e52-5e0c-bf47-c97cbec7c24c")
+		(property "Reference" "H10"
+			(at 449.58 212.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 449.58 227.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 449.58 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 449.58 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 449.58 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 464.82 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "cfb5ac77-244c-5249-adc2-be318fe6560d")
+		(property "Reference" "H11"
+			(at 464.82 212.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 464.82 227.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 464.82 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 464.82 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 464.82 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 480.06 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c42fdc96-0f81-5f04-b046-c9f226534194")
+		(property "Reference" "H12"
+			(at 480.06 212.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 480.06 227.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 480.06 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 480.06 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 480.06 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 495.3 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "d2c494b2-f3dc-50f3-88a5-d0e4a77dd599")
+		(property "Reference" "H13"
+			(at 495.3 212.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 495.3 227.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 495.3 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 495.3 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 495.3 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 510.54 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "497c3217-b5cc-5a11-a978-dfa302b820c9")
+		(property "Reference" "H14"
+			(at 510.54 212.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 510.54 227.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 510.54 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 510.54 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 510.54 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 524.51 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "a31e904e-4f5c-53cc-ab7e-8e8dd6b9c050")
+		(property "Reference" "H15"
+			(at 524.51 212.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 524.51 227.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 524.51 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 524.51 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 524.51 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 539.75 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "472aa826-b851-5651-9e24-70fd415058bb")
+		(property "Reference" "H16"
+			(at 539.75 212.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M3"
+			(at 539.75 227.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 539.75 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 539.75 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 539.75 219.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "H16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x08_Odd_Even")
+		(at 469.9 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "54fd3cef-63d1-56dc-8d39-d8de53361b29")
+		(property "Reference" "J6"
+			(at 469.9 102.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TO SENSOR BOARD"
+			(at 469.9 104.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical"
+			(at 469.9 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 469.9 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 469.9 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "665829d6-1e03-594c-93e3-de8cab931d89")
+		)
+		(pin "3"
+			(uuid "229fec5b-7971-54c4-9809-d41bd2afba3e")
+		)
+		(pin "5"
+			(uuid "5e84b70a-3a24-5f16-af42-86d5dbe753e2")
+		)
+		(pin "7"
+			(uuid "48a9238e-8522-5f76-9fc7-f9f2785cf115")
+		)
+		(pin "9"
+			(uuid "4f0c25df-34e3-570b-9c0d-6edb51fc49dc")
+		)
+		(pin "11"
+			(uuid "6fd34c21-dfed-584a-969b-d0946ad67748")
+		)
+		(pin "13"
+			(uuid "4ac5bd21-674e-5c7c-b0ba-343567ff5881")
+		)
+		(pin "15"
+			(uuid "5d2f9d35-dbde-5955-b210-bc5a32c4579c")
+		)
+		(pin "2"
+			(uuid "4669bb6e-42de-5421-95f0-0834471c3a0a")
+		)
+		(pin "4"
+			(uuid "9d8bd983-bbb9-54b6-af47-0667de57836e")
+		)
+		(pin "6"
+			(uuid "0793cdaf-4448-5217-b096-240577f0e213")
+		)
+		(pin "8"
+			(uuid "f9a6a0a5-c2ad-51de-aa62-b7e433e36043")
+		)
+		(pin "10"
+			(uuid "75eb7fb3-731d-5286-a090-18f0ffd9c4cd")
+		)
+		(pin "12"
+			(uuid "eba4c746-c915-5507-badc-500fab20baff")
+		)
+		(pin "14"
+			(uuid "5fbde247-d4a1-5bec-9996-69d410656bf8")
+		)
+		(pin "16"
+			(uuid "7a2de153-351f-55ac-968d-55b872100762")
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 464.82 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "93f3e372-3a20-5299-b7fe-d4b16b180bf2")
+	)
+	(global_label "MISO_B"
+		(shape passive)
+		(at 464.82 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "26dbee7f-d9ae-5c3e-8ea9-dfa45085b3fd")
+	)
+	(global_label "MOSI_B"
+		(shape passive)
+		(at 464.82 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "51f4cee6-4ab6-5635-a166-e19038fb9b41")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 464.82 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4ce45a32-0ac1-5d1a-843d-bd9cd307c65f")
+	)
+	(global_label "SCK_B"
+		(shape passive)
+		(at 464.82 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7140da58-6a08-5798-97c4-c3c2e85f8b5e")
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 464.82 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "319fd649-88c0-5247-aeb5-e802de1ce22a")
+	)
+	(global_label "CS7"
+		(shape passive)
+		(at 464.82 127.0 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "d6296b96-5ee2-578b-84f6-89863207948f")
+	)
+	(global_label "CS6"
+		(shape passive)
+		(at 464.82 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c552da7c-0d83-566e-accb-c7c943bc4cab")
+	)
+	(global_label "3V3_IMU"
+		(shape passive)
+		(at 477.52 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "736ea099-c025-580f-ab2d-72a47741b5f6")
+	)
+	(global_label "IMU_SYNC"
+		(shape passive)
+		(at 477.52 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2fa57918-ebc9-55e5-b5f3-8253d69ed25c")
+	)
+	(global_label "CS0"
+		(shape passive)
+		(at 477.52 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b3b4502d-4543-5543-a02e-90e5a284c101")
+	)
+	(global_label "CS1"
+		(shape passive)
+		(at 477.52 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ef5c0feb-97ef-5240-9059-5867c9539d01")
+	)
+	(global_label "CS2"
+		(shape passive)
+		(at 477.52 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "62ac5ec9-d7cb-5535-b92b-db07851bed7f")
+	)
+	(global_label "CS3"
+		(shape passive)
+		(at 477.52 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "62a2ceb9-960b-53e8-8467-2f159d287ee3")
+	)
+	(global_label "CS4"
+		(shape passive)
+		(at 477.52 127.0 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1847bf5d-abec-569f-af77-d319c9870983")
+	)
+	(global_label "CS5"
+		(shape passive)
+		(at 477.52 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d2547164-48dd-5987-80b2-b549195a933f")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_02x08_Odd_Even")
+		(at 534.67 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "40eac5be-f2fe-55aa-9481-f6cbfabc7e0b")
+		(property "Reference" "J7"
+			(at 534.67 102.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TO MAIN BOARD"
+			(at 534.67 104.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_2x08_P2.54mm_Vertical"
+			(at 534.67 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 534.67 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 534.67 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5a6bb1c1-7af1-5ca6-8f29-52aa0545b491")
+		)
+		(pin "3"
+			(uuid "d4c09c2b-8714-5ecb-b6e1-3638718b9b5f")
+		)
+		(pin "5"
+			(uuid "3a061ece-bcff-52c2-9cef-86d2c8a5777a")
+		)
+		(pin "7"
+			(uuid "e7cc4220-2df9-5bd7-a4ef-131f56cf53e1")
+		)
+		(pin "9"
+			(uuid "04afcc65-5b86-594f-be58-1d92e4f1424f")
+		)
+		(pin "11"
+			(uuid "ed8007a6-a2d4-58a3-9493-ce254890a275")
+		)
+		(pin "13"
+			(uuid "0da183cc-7dc7-57f5-ace9-c1bd1bf96ec9")
+		)
+		(pin "15"
+			(uuid "97a66be9-1ecb-5ca8-a3b8-5297d59b9dae")
+		)
+		(pin "2"
+			(uuid "6a6e2bb1-2768-5c8d-89ac-4ae557cd68be")
+		)
+		(pin "4"
+			(uuid "188f4439-4f36-5835-9008-70228b0c796e")
+		)
+		(pin "6"
+			(uuid "c225d600-37f4-51d8-9075-cc68ecbc87b7")
+		)
+		(pin "8"
+			(uuid "e8a788fb-4c64-577c-a9ea-d8f5b60d99d5")
+		)
+		(pin "10"
+			(uuid "73c039eb-93b8-5ec1-ab0d-fb45b50e87bf")
+		)
+		(pin "12"
+			(uuid "380c328e-cde7-571d-89e8-b5ffac748db2")
+		)
+		(pin "14"
+			(uuid "ac75a929-62a8-511c-976c-70ef345b26f8")
+		)
+		(pin "16"
+			(uuid "a91404e1-01b6-5487-8d63-72af24fca311")
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "J7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "B_CS6"
+		(shape passive)
+		(at 529.59 111.76 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4070c19b-5143-565f-9851-54f893e90ec2")
+	)
+	(global_label "B_CS7"
+		(shape passive)
+		(at 529.59 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a7d53777-753c-550d-aec1-f25e5bc600f5")
+	)
+	(global_label "B_GND"
+		(shape passive)
+		(at 529.59 116.84 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a83f9aab-733e-5d8c-9681-184d106df1d4")
+	)
+	(global_label "B_SCK"
+		(shape passive)
+		(at 529.59 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c68db1b3-5bba-5b8e-a9e6-7a752b99ddac")
+	)
+	(global_label "B_GND"
+		(shape passive)
+		(at 529.59 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c00a4a84-f4ba-5b1b-8ac0-823b1cd07d2c")
+	)
+	(global_label "B_MOSI"
+		(shape passive)
+		(at 529.59 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7b0fdc56-589b-5dfd-9837-8a0344ccce3c")
+	)
+	(global_label "B_MISO"
+		(shape passive)
+		(at 529.59 127.0 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e63c032a-8ab2-558b-9e63-a425c0e21e9f")
+	)
+	(global_label "B_GND"
+		(shape passive)
+		(at 529.59 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "05289874-9c86-59ff-adee-f741d7dd4cb1")
+	)
+	(global_label "B_CS5"
+		(shape passive)
+		(at 542.29 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "17ee625e-17e0-5c41-b303-2228d1e7f0f7")
+	)
+	(global_label "B_CS4"
+		(shape passive)
+		(at 542.29 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "69e665e9-42fc-5f70-95ad-724f73836ad5")
+	)
+	(global_label "B_CS3"
+		(shape passive)
+		(at 542.29 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3f550796-6958-5b50-ab0d-c60958f6c3e1")
+	)
+	(global_label "B_CS2"
+		(shape passive)
+		(at 542.29 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "85f81995-2a90-5fa7-9d45-d24993690bc0")
+	)
+	(global_label "B_CS1"
+		(shape passive)
+		(at 542.29 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "47facf37-06e5-5694-903e-b22accd2c4bd")
+	)
+	(global_label "B_CS0"
+		(shape passive)
+		(at 542.29 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f93791b2-7d4f-53fe-bfeb-1aeb871913e2")
+	)
+	(global_label "B_SYNC"
+		(shape passive)
+		(at 542.29 127.0 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "280ae534-515e-512b-8c23-0c6249155d6e")
+	)
+	(global_label "B_3V3"
+		(shape passive)
+		(at 542.29 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b3c32326-9858-51cd-b6d5-ba3e6375b628")
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 170.18 237.49 0)
 		(unit 1)
@@ -10600,7 +12450,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 39.37 299.72 0)
 			(effects
 				(font
@@ -11020,7 +12870,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 105.41 299.72 0)
 			(effects
 				(font
@@ -11433,7 +13283,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 171.45 299.72 0)
 			(effects
 				(font
@@ -11846,7 +13696,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 237.49 299.72 0)
 			(effects
 				(font
@@ -12259,7 +14109,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 303.53 299.72 0)
 			(effects
 				(font
@@ -12672,7 +14522,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 369.57 299.72 0)
 			(effects
 				(font
@@ -13085,7 +14935,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 435.61 299.72 0)
 			(effects
 				(font
@@ -13498,7 +15348,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 501.65 299.72 0)
 			(effects
 				(font
@@ -13911,7 +15761,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 39.37 358.14 0)
 			(effects
 				(font
@@ -13993,7 +15843,7 @@
 		(at 24.13 347.98)
 		(uuid "220b26c4-e353-5ed0-8611-77dd83ed0c3c")
 	)
-	(global_label "MISO_B"
+	(global_label "B_MISO"
 		(shape passive)
 		(at 24.13 350.52 180)
 		(effects
@@ -14004,7 +15854,7 @@
 		)
 		(uuid "24e505cc-d0f6-5bb9-8f7f-48c2a880d29d")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 24.13 353.06 180)
 		(effects
@@ -14015,7 +15865,7 @@
 		)
 		(uuid "c9b86a03-9bd6-54f5-9d69-ad5c02be5dba")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 24.13 355.6 180)
 		(effects
@@ -14030,7 +15880,7 @@
 		(at 24.13 358.14)
 		(uuid "9bbee4d1-6162-55a0-b5af-bd04073cdcf1")
 	)
-	(global_label "MOSI_B"
+	(global_label "B_MOSI"
 		(shape passive)
 		(at 24.13 360.68 180)
 		(effects
@@ -14041,7 +15891,7 @@
 		)
 		(uuid "d22a5209-29ea-5cad-a2ff-87e6c580e7f7")
 	)
-	(global_label "SCK_B"
+	(global_label "B_SCK"
 		(shape passive)
 		(at 24.13 363.22 180)
 		(effects
@@ -14052,7 +15902,7 @@
 		)
 		(uuid "6b58f13f-9ce0-553b-ac8d-b360cf2ab41a")
 	)
-	(global_label "CS0"
+	(global_label "B_CS0"
 		(shape passive)
 		(at 24.13 365.76 180)
 		(effects
@@ -14063,7 +15913,7 @@
 		)
 		(uuid "b8aae281-4459-502f-b0ad-62b4de6a0b0e")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 39.37 342.9 90)
 		(effects
@@ -14074,7 +15924,7 @@
 		)
 		(uuid "952a2738-d70a-5196-b56c-d7ae2a75ca1b")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 39.37 373.38 270)
 		(effects
@@ -14085,7 +15935,7 @@
 		)
 		(uuid "72c42b61-86c2-51cc-be69-b3b62106bff5")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 41.91 342.9 90)
 		(effects
@@ -14183,7 +16033,7 @@
 			)
 		)
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 67.31 354.33 90)
 		(effects
@@ -14194,7 +16044,7 @@
 		)
 		(uuid "928b6419-59fc-54fd-963f-941b134bf1bd")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 67.31 361.95 270)
 		(effects
@@ -14277,7 +16127,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SYNC"
+	(global_label "B_SYNC"
 		(shape passive)
 		(at 67.31 383.54 90)
 		(effects
@@ -14324,7 +16174,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 105.41 358.14 0)
 			(effects
 				(font
@@ -14406,7 +16256,7 @@
 		(at 90.17 347.98)
 		(uuid "b0af35c5-2e70-5b2a-9b01-080c89c7af8d")
 	)
-	(global_label "MISO_B"
+	(global_label "B_MISO"
 		(shape passive)
 		(at 90.17 350.52 180)
 		(effects
@@ -14417,7 +16267,7 @@
 		)
 		(uuid "381464cf-c90b-5437-adfd-c66fc8424736")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 90.17 353.06 180)
 		(effects
@@ -14428,7 +16278,7 @@
 		)
 		(uuid "3d4588fa-1e49-5d3c-893e-cef66bc6eb83")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 90.17 355.6 180)
 		(effects
@@ -14443,7 +16293,7 @@
 		(at 90.17 358.14)
 		(uuid "c7527abc-8758-50fd-aded-060a4d4f82d1")
 	)
-	(global_label "MOSI_B"
+	(global_label "B_MOSI"
 		(shape passive)
 		(at 90.17 360.68 180)
 		(effects
@@ -14454,7 +16304,7 @@
 		)
 		(uuid "8436a264-8ae5-51ce-ace4-46f019030e36")
 	)
-	(global_label "SCK_B"
+	(global_label "B_SCK"
 		(shape passive)
 		(at 90.17 363.22 180)
 		(effects
@@ -14465,7 +16315,7 @@
 		)
 		(uuid "53e470cc-e550-5555-a731-03e967c249af")
 	)
-	(global_label "CS1"
+	(global_label "B_CS1"
 		(shape passive)
 		(at 90.17 365.76 180)
 		(effects
@@ -14476,7 +16326,7 @@
 		)
 		(uuid "24c923c5-f653-5db6-b5a5-6d91e26e0f2c")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 105.41 342.9 90)
 		(effects
@@ -14487,7 +16337,7 @@
 		)
 		(uuid "872e2062-ffd4-5b0f-8608-cfce919148cb")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 105.41 373.38 270)
 		(effects
@@ -14498,7 +16348,7 @@
 		)
 		(uuid "5af0f4fa-cc26-57e0-a2bb-58a49dcff5fb")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 107.95 342.9 90)
 		(effects
@@ -14596,7 +16446,7 @@
 			)
 		)
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 133.35 354.33 90)
 		(effects
@@ -14607,7 +16457,7 @@
 		)
 		(uuid "87f4ba0f-4240-572f-90ce-1d00da21d72c")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 133.35 361.95 270)
 		(effects
@@ -14690,7 +16540,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SYNC"
+	(global_label "B_SYNC"
 		(shape passive)
 		(at 133.35 383.54 90)
 		(effects
@@ -14737,7 +16587,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 171.45 358.14 0)
 			(effects
 				(font
@@ -14819,7 +16669,7 @@
 		(at 156.21 347.98)
 		(uuid "d89e7119-75b2-5a2e-a1d8-4c16a756047a")
 	)
-	(global_label "MISO_B"
+	(global_label "B_MISO"
 		(shape passive)
 		(at 156.21 350.52 180)
 		(effects
@@ -14830,7 +16680,7 @@
 		)
 		(uuid "57749f92-0c37-51c4-aa07-f4ba3cd7e858")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 156.21 353.06 180)
 		(effects
@@ -14841,7 +16691,7 @@
 		)
 		(uuid "8d996aea-207d-5371-8bb1-a506142c6765")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 156.21 355.6 180)
 		(effects
@@ -14856,7 +16706,7 @@
 		(at 156.21 358.14)
 		(uuid "2d1903f0-8aa1-59eb-a91d-71ec74a59623")
 	)
-	(global_label "MOSI_B"
+	(global_label "B_MOSI"
 		(shape passive)
 		(at 156.21 360.68 180)
 		(effects
@@ -14867,7 +16717,7 @@
 		)
 		(uuid "1241a7a7-3aec-5546-b403-2dd1965c7db8")
 	)
-	(global_label "SCK_B"
+	(global_label "B_SCK"
 		(shape passive)
 		(at 156.21 363.22 180)
 		(effects
@@ -14878,7 +16728,7 @@
 		)
 		(uuid "4cd20723-1254-5137-9112-5de195b5fd33")
 	)
-	(global_label "CS2"
+	(global_label "B_CS2"
 		(shape passive)
 		(at 156.21 365.76 180)
 		(effects
@@ -14889,7 +16739,7 @@
 		)
 		(uuid "050e55d2-be25-55f8-81c2-b4ed238b4714")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 171.45 342.9 90)
 		(effects
@@ -14900,7 +16750,7 @@
 		)
 		(uuid "262dcbad-5b6f-5b71-bf7d-680077ce84b5")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 171.45 373.38 270)
 		(effects
@@ -14911,7 +16761,7 @@
 		)
 		(uuid "20dea5ea-e052-5fba-87f6-96e4a70306ff")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 173.99 342.9 90)
 		(effects
@@ -15009,7 +16859,7 @@
 			)
 		)
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 199.39 354.33 90)
 		(effects
@@ -15020,7 +16870,7 @@
 		)
 		(uuid "e22d83fe-bb64-51a9-8844-2e5f5b077af7")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 199.39 361.95 270)
 		(effects
@@ -15103,7 +16953,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SYNC"
+	(global_label "B_SYNC"
 		(shape passive)
 		(at 199.39 383.54 90)
 		(effects
@@ -15150,7 +17000,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 237.49 358.14 0)
 			(effects
 				(font
@@ -15232,7 +17082,7 @@
 		(at 222.25 347.98)
 		(uuid "97720865-b72a-5e39-bf7b-af7b270314c9")
 	)
-	(global_label "MISO_B"
+	(global_label "B_MISO"
 		(shape passive)
 		(at 222.25 350.52 180)
 		(effects
@@ -15243,7 +17093,7 @@
 		)
 		(uuid "32659d72-29d7-503e-89fa-01939178562f")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 222.25 353.06 180)
 		(effects
@@ -15254,7 +17104,7 @@
 		)
 		(uuid "64b7c438-3cbe-5a91-85ad-2bf1721b2feb")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 222.25 355.6 180)
 		(effects
@@ -15269,7 +17119,7 @@
 		(at 222.25 358.14)
 		(uuid "6401bcb2-1cdc-587b-bcca-0cefbad36ec6")
 	)
-	(global_label "MOSI_B"
+	(global_label "B_MOSI"
 		(shape passive)
 		(at 222.25 360.68 180)
 		(effects
@@ -15280,7 +17130,7 @@
 		)
 		(uuid "705e50a2-7b32-5ffe-99f2-dc8ff97d848d")
 	)
-	(global_label "SCK_B"
+	(global_label "B_SCK"
 		(shape passive)
 		(at 222.25 363.22 180)
 		(effects
@@ -15291,7 +17141,7 @@
 		)
 		(uuid "da46f3fc-1f89-52f4-ab4f-9cbae5ffc42f")
 	)
-	(global_label "CS3"
+	(global_label "B_CS3"
 		(shape passive)
 		(at 222.25 365.76 180)
 		(effects
@@ -15302,7 +17152,7 @@
 		)
 		(uuid "ec7c7272-96ff-5c11-8a2e-ab608b6e2da6")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 237.49 342.9 90)
 		(effects
@@ -15313,7 +17163,7 @@
 		)
 		(uuid "fd2ea966-48ac-52d2-95da-eea431797c12")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 237.49 373.38 270)
 		(effects
@@ -15324,7 +17174,7 @@
 		)
 		(uuid "2e29faaa-f4e4-5e2f-b977-e7bef0fa0d0f")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 240.03 342.9 90)
 		(effects
@@ -15422,7 +17272,7 @@
 			)
 		)
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 265.43 354.33 90)
 		(effects
@@ -15433,7 +17283,7 @@
 		)
 		(uuid "d35697c9-3d4b-5dfa-b6ef-6ac68b02c267")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 265.43 361.95 270)
 		(effects
@@ -15516,7 +17366,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SYNC"
+	(global_label "B_SYNC"
 		(shape passive)
 		(at 265.43 383.54 90)
 		(effects
@@ -15563,7 +17413,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 303.53 358.14 0)
 			(effects
 				(font
@@ -15645,7 +17495,7 @@
 		(at 288.29 347.98)
 		(uuid "821751ab-7d30-59f7-ac85-193000622247")
 	)
-	(global_label "MISO_B"
+	(global_label "B_MISO"
 		(shape passive)
 		(at 288.29 350.52 180)
 		(effects
@@ -15656,7 +17506,7 @@
 		)
 		(uuid "964dc066-0b56-5911-8a9d-c184251f81b0")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 288.29 353.06 180)
 		(effects
@@ -15667,7 +17517,7 @@
 		)
 		(uuid "ec3716d2-fec3-5c55-a03c-0c051cd8bb98")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 288.29 355.6 180)
 		(effects
@@ -15682,7 +17532,7 @@
 		(at 288.29 358.14)
 		(uuid "29235986-4424-5f81-b740-b329b7d271da")
 	)
-	(global_label "MOSI_B"
+	(global_label "B_MOSI"
 		(shape passive)
 		(at 288.29 360.68 180)
 		(effects
@@ -15693,7 +17543,7 @@
 		)
 		(uuid "e05394e1-1c5a-5d04-a634-be656f925fd9")
 	)
-	(global_label "SCK_B"
+	(global_label "B_SCK"
 		(shape passive)
 		(at 288.29 363.22 180)
 		(effects
@@ -15704,7 +17554,7 @@
 		)
 		(uuid "185f2328-40ab-5462-83ae-e2bc1b9271bd")
 	)
-	(global_label "CS4"
+	(global_label "B_CS4"
 		(shape passive)
 		(at 288.29 365.76 180)
 		(effects
@@ -15715,7 +17565,7 @@
 		)
 		(uuid "6d9b92b6-d7e3-5b1c-9982-03b8e7a31488")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 303.53 342.9 90)
 		(effects
@@ -15726,7 +17576,7 @@
 		)
 		(uuid "0cd72551-b67e-5bd2-afeb-9a94f0b0dfd8")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 303.53 373.38 270)
 		(effects
@@ -15737,7 +17587,7 @@
 		)
 		(uuid "b0403cec-9ca8-5bba-a15d-f4595441bd45")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 306.07 342.9 90)
 		(effects
@@ -15835,7 +17685,7 @@
 			)
 		)
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 331.47 354.33 90)
 		(effects
@@ -15846,7 +17696,7 @@
 		)
 		(uuid "c52e0133-ec57-5477-9f4e-c4ffd5dc48cc")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 331.47 361.95 270)
 		(effects
@@ -15929,7 +17779,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SYNC"
+	(global_label "B_SYNC"
 		(shape passive)
 		(at 331.47 383.54 90)
 		(effects
@@ -15976,7 +17826,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 369.57 358.14 0)
 			(effects
 				(font
@@ -16058,7 +17908,7 @@
 		(at 354.33 347.98)
 		(uuid "1fd1f153-6777-5cb4-b09d-96541f5390a4")
 	)
-	(global_label "MISO_B"
+	(global_label "B_MISO"
 		(shape passive)
 		(at 354.33 350.52 180)
 		(effects
@@ -16069,7 +17919,7 @@
 		)
 		(uuid "c82f82ce-c6a1-5165-a9b6-c52681679cbc")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 354.33 353.06 180)
 		(effects
@@ -16080,7 +17930,7 @@
 		)
 		(uuid "a9d61d75-1ca1-5161-b92e-49a53c9b7c64")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 354.33 355.6 180)
 		(effects
@@ -16095,7 +17945,7 @@
 		(at 354.33 358.14)
 		(uuid "f5132372-9a56-5f7f-af0e-13d4b620d387")
 	)
-	(global_label "MOSI_B"
+	(global_label "B_MOSI"
 		(shape passive)
 		(at 354.33 360.68 180)
 		(effects
@@ -16106,7 +17956,7 @@
 		)
 		(uuid "e7ff2e30-098e-5d0e-b085-c780560b9d90")
 	)
-	(global_label "SCK_B"
+	(global_label "B_SCK"
 		(shape passive)
 		(at 354.33 363.22 180)
 		(effects
@@ -16117,7 +17967,7 @@
 		)
 		(uuid "9c275a4d-15c3-5604-bde0-ce2a82279571")
 	)
-	(global_label "CS5"
+	(global_label "B_CS5"
 		(shape passive)
 		(at 354.33 365.76 180)
 		(effects
@@ -16128,7 +17978,7 @@
 		)
 		(uuid "eff3ec1c-b91e-53cc-954f-c47299f3bf2f")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 369.57 342.9 90)
 		(effects
@@ -16139,7 +17989,7 @@
 		)
 		(uuid "f964a912-1639-5d7f-aafe-2294d1f21d67")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 369.57 373.38 270)
 		(effects
@@ -16150,7 +18000,7 @@
 		)
 		(uuid "06b57472-d4a2-5e29-8e4e-b6423e81aa09")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 372.11 342.9 90)
 		(effects
@@ -16248,7 +18098,7 @@
 			)
 		)
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 397.51 354.33 90)
 		(effects
@@ -16259,7 +18109,7 @@
 		)
 		(uuid "723fa724-cdac-5e1b-9e1a-358d9c7794e0")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 397.51 361.95 270)
 		(effects
@@ -16342,7 +18192,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SYNC"
+	(global_label "B_SYNC"
 		(shape passive)
 		(at 397.51 383.54 90)
 		(effects
@@ -16389,7 +18239,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 435.61 358.14 0)
 			(effects
 				(font
@@ -16471,7 +18321,7 @@
 		(at 420.37 347.98)
 		(uuid "ff0a4464-864e-5b0b-87bc-9efbcc18fd48")
 	)
-	(global_label "MISO_B"
+	(global_label "B_MISO"
 		(shape passive)
 		(at 420.37 350.52 180)
 		(effects
@@ -16482,7 +18332,7 @@
 		)
 		(uuid "b4b0facf-f69b-5653-8d56-44eccd26481b")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 420.37 353.06 180)
 		(effects
@@ -16493,7 +18343,7 @@
 		)
 		(uuid "5c577993-a062-5256-ba6a-5b2e9fdad1b9")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 420.37 355.6 180)
 		(effects
@@ -16508,7 +18358,7 @@
 		(at 420.37 358.14)
 		(uuid "b1df1bb8-0290-5e93-996d-aec40daa84d6")
 	)
-	(global_label "MOSI_B"
+	(global_label "B_MOSI"
 		(shape passive)
 		(at 420.37 360.68 180)
 		(effects
@@ -16519,7 +18369,7 @@
 		)
 		(uuid "03c532c3-5220-545c-98f8-c2dab679efd2")
 	)
-	(global_label "SCK_B"
+	(global_label "B_SCK"
 		(shape passive)
 		(at 420.37 363.22 180)
 		(effects
@@ -16530,7 +18380,7 @@
 		)
 		(uuid "d24c230f-4483-5e54-8794-73463b4e842c")
 	)
-	(global_label "CS6"
+	(global_label "B_CS6"
 		(shape passive)
 		(at 420.37 365.76 180)
 		(effects
@@ -16541,7 +18391,7 @@
 		)
 		(uuid "20bef675-46a7-50e2-8063-2364c4a0c343")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 435.61 342.9 90)
 		(effects
@@ -16552,7 +18402,7 @@
 		)
 		(uuid "c0fa063e-0457-58cf-9466-a3b7595e15e1")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 435.61 373.38 270)
 		(effects
@@ -16563,7 +18413,7 @@
 		)
 		(uuid "6d0b142f-7f50-532c-b403-db92d0a25654")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 438.15 342.9 90)
 		(effects
@@ -16661,7 +18511,7 @@
 			)
 		)
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 463.55 354.33 90)
 		(effects
@@ -16672,7 +18522,7 @@
 		)
 		(uuid "493523cb-aec8-5b08-ae0e-3a8474888667")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 463.55 361.95 270)
 		(effects
@@ -16755,7 +18605,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SYNC"
+	(global_label "B_SYNC"
 		(shape passive)
 		(at 463.55 383.54 90)
 		(effects
@@ -16802,7 +18652,7 @@
 				)
 			)
 		)
-		(property "Footprint" "robot_imu:LGA-14_3x2.5mm_HandSolder"
+		(property "Footprint" "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y"
 			(at 501.65 358.14 0)
 			(effects
 				(font
@@ -16884,7 +18734,7 @@
 		(at 486.41 347.98)
 		(uuid "aed21d05-2956-509f-bbd5-7dcd2a418ee8")
 	)
-	(global_label "MISO_B"
+	(global_label "B_MISO"
 		(shape passive)
 		(at 486.41 350.52 180)
 		(effects
@@ -16895,7 +18745,7 @@
 		)
 		(uuid "09f028dc-482d-583b-8158-93742e4f5855")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 486.41 353.06 180)
 		(effects
@@ -16906,7 +18756,7 @@
 		)
 		(uuid "34fd7fc1-07c6-590b-aeaf-40fca7bc01ef")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 486.41 355.6 180)
 		(effects
@@ -16921,7 +18771,7 @@
 		(at 486.41 358.14)
 		(uuid "4943c77d-47eb-577c-a7a0-09077e353103")
 	)
-	(global_label "MOSI_B"
+	(global_label "B_MOSI"
 		(shape passive)
 		(at 486.41 360.68 180)
 		(effects
@@ -16932,7 +18782,7 @@
 		)
 		(uuid "a9e663fc-1606-54b7-9b4a-5c31921151b1")
 	)
-	(global_label "SCK_B"
+	(global_label "B_SCK"
 		(shape passive)
 		(at 486.41 363.22 180)
 		(effects
@@ -16943,7 +18793,7 @@
 		)
 		(uuid "8275bb3c-8fe8-5aee-bdb1-c55947c3b763")
 	)
-	(global_label "CS7"
+	(global_label "B_CS7"
 		(shape passive)
 		(at 486.41 365.76 180)
 		(effects
@@ -16954,7 +18804,7 @@
 		)
 		(uuid "98a86faf-04f7-5337-b80f-5ecc6a9128b3")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 501.65 342.9 90)
 		(effects
@@ -16965,7 +18815,7 @@
 		)
 		(uuid "fa70265f-3a35-5805-a33e-a810ef3327ab")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 501.65 373.38 270)
 		(effects
@@ -16976,7 +18826,7 @@
 		)
 		(uuid "4756e2e1-1ec6-5b5d-9bc7-310b72a65945")
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 504.19 342.9 90)
 		(effects
@@ -17074,7 +18924,7 @@
 			)
 		)
 	)
-	(global_label "3V3_IMU"
+	(global_label "B_3V3"
 		(shape passive)
 		(at 529.59 354.33 90)
 		(effects
@@ -17085,7 +18935,7 @@
 		)
 		(uuid "1623168b-35b0-53d9-b394-0f36d5708a21")
 	)
-	(global_label "GND"
+	(global_label "B_GND"
 		(shape passive)
 		(at 529.59 361.95 270)
 		(effects
@@ -17168,7 +19018,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SYNC"
+	(global_label "B_SYNC"
 		(shape passive)
 		(at 529.59 383.54 90)
 		(effects
@@ -17189,6 +19039,100 @@
 			(justify right)
 		)
 		(uuid "171338f0-229a-5361-be00-bb36a29e8142")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 560.07 358.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2a6795bf-bf98-56e6-a9cb-61419e4dbb19")
+		(property "Reference" "C36"
+			(at 563.07 356.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1u"
+			(at 563.07 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 560.07 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 560.07 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 560.07 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "18ac72d9-017a-51d9-8427-1f42c4b5a674")
+		)
+		(pin "2"
+			(uuid "e59eeda8-5ed1-5595-89e7-f33b749cc281")
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "C36")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "B_3V3"
+		(shape passive)
+		(at 560.07 354.33 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "97caab30-8c39-5a31-9088-8c4a45b775a2")
+	)
+	(global_label "B_GND"
+		(shape passive)
+		(at 560.07 361.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "acc562be-c3c2-5882-b27b-e596f555e796")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -18351,6 +20295,170 @@
 			(justify right)
 		)
 		(uuid "fc2fd613-3da3-536f-8a26-f45e1aa64058")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 129.54 20.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "6b09ec42-3f7f-519e-831e-d8219cb0619e")
+		(property "Reference" "#FLG6"
+			(at 132.54 19.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 132.54 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 129.54 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8574e719-ae17-5418-85b3-9a930155b000")
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "#FLG6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "B_3V3"
+		(shape passive)
+		(at 129.54 20.32 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6d3c7510-a7ad-5bbf-bbb0-7eb18c5bd4de")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 149.86 20.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "30f49b0e-9c72-51a2-841b-6fcb93c605c3")
+		(property "Reference" "#FLG7"
+			(at 152.86 19.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 152.86 21.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 149.86 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fc05f75e-9909-5003-bfcb-460eba5f56d5")
+		)
+		(instances
+			(project "robot_imu"
+				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
+					(reference "#FLG7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "B_GND"
+		(shape passive)
+		(at 149.86 20.32 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ceeb37f1-90ba-56e5-8179-95769ae68f71")
 	)
 	(sheet_instances
 		(path "/"
