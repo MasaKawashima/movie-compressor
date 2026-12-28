@@ -1,0 +1,67 @@
+partdown 3
+part "ケース下" {
+  material "PLA"
+  color "#2f6b70"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  param board = 49 mm in 48..52 mm "基板の一辺"
+  param gap = 0.4 mm in 0.2..0.8 mm "基板まわりの隙間 (片側)"
+  param wall = 2 mm in 1.6..3 mm "壁の厚さ"
+  param floor_t = 2 mm in 1.6..4 mm "底の厚さ"
+  param stand = 2.4 mm in 2..5 mm "下の基板の浮かせ高さ"
+  param pcb = 1.6 mm in 1..2 mm "基板の厚さ"
+  param spacer = 11 mm in 8..15 mm "スペーサーの長さ"
+  param hole_d = 3.4 mm in 3.2..3.6 mm "ねじ穴"
+  param head_d = 6.3 mm in 5.8..6.8 mm "皿ねじの頭の穴"
+
+  let pitch = board - 6 mm
+  let inner = board + 2 * gap
+  let outer = inner + 2 * wall
+  let low_board = floor_t + stand
+  let main_low = low_board + pcb + spacer
+  let main_top = main_low + pcb
+  // why: USB-C差込口の下端と同じ高さで上下に分けると、上ケースの開口がすべて縁まで開き、サポートがいらない
+  let seam = main_top + 1.63 mm - 3.6 mm
+  let tongue_h = 1.2 mm
+  let tongue_w = inner + 2 * 0.9 mm
+  let usb_x = 13 mm - board / 2
+  // XHコネクタ1個 (幅12.4) の口と、CANとUARTの口の中心
+  let mouth_w = 12.9 mm
+  let mouth_x = 12.45 mm
+  let corners = grid(center: [0, 0], count: [2, 2], step: [pitch, pitch])
+
+  // 外形
+  sketch outline_plan on xy { outline = rect(outer, outer, corner: 2.5 mm) }
+  tray = extrude(outline_plan, seam)
+  // 上ケースとかみ合う段
+  sketch tongue_plan on xy(seam) { outline = rect(tongue_w, tongue_w, corner: 1 mm) }
+  tongue = extrude(tongue_plan, tongue_h)
+  // XHコネクタの下をふさぐ敷居。基板の上面より低いので、基板は真上から入る
+  sketch sill_plan on xy(seam) { outline = repeat(rect(mouth_w - 0.6 mm, wall + 1 mm), at: [[-mouth_x, outer / 2 - wall / 2 - 0.5 mm], [mouth_x, outer / 2 - wall / 2 - 0.5 mm]]) }
+  sill = extrude(sill_plan, main_top - 0.3 mm - seam)
+  // 基板が入る空間
+  sketch pocket_plan on xy(main_top + 5 mm) { outline = rect(inner, inner) }
+  pocket = cut(pocket_plan, depth: main_top + 5 mm - floor_t)
+  // USB-Cプラグの通り道
+  sketch usb_plan on xy(seam + tongue_h) { outline = rect(13.4 mm, 6 mm, center: [usb_x, -outer / 2]) }
+  usb_gap = cut(usb_plan, depth: tongue_h)
+  // 底の角の面取り (1層目のはみ出し対策も兼ねる)
+  foot_edge = chamfer(edges(tray.bottom, tray.sides), 0.8 mm)
+  // 四隅の受け。基板に触れるのは角とねじまわりだけ
+  sketch post_plan on xy(floor_t - 0.5 mm) {
+    pad = circle(d: 5.2 mm, center: [pitch / 2, pitch / 2]) + rect(3.6 mm, 6.2 mm, center: [pitch / 2 + 1.8 mm, pitch / 2 + 0.5 mm]) + rect(6.2 mm, 3.6 mm, center: [pitch / 2 + 0.5 mm, pitch / 2 + 1.8 mm])
+    outline = spin(pad, count: 4)
+  }
+  posts = extrude(post_plan, stand + 0.5 mm)
+  // 下からの皿ねじ M3
+  screws = hole(tray.bottom, at: corners, d: hole_d, countersink_d: head_d)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(tray.bottom, at: [0, 0])
+  frame screw_seats = axis(screws, at: tray.bottom)
+  frame spacer_seats = spin(place(origin: [pitch / 2, pitch / 2, low_board + pcb], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame can = place(origin: [-8.7 mm, 21 mm, main_top], z: [0, 0, 1], x: [1, 0, 0])
+  frame uart = place(origin: [16.2 mm, 21 mm, main_top], z: [0, 0, 1], x: [1, 0, 0])
+}

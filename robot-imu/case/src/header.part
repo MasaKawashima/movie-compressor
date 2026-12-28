@@ -1,0 +1,11 @@
+partdown 3
+part "基板間ヘッダ" {
+  material "PBT" (density: 1400 kg/m3)
+  color "#26282b"
+  bought
+  designation "ピンヘッダとソケット 2×8 2.54 mm (高さ8.5 mm)"
+  use base = part("base.part")
+  sketch plan on xy(base.low_board + base.pcb) { outline = rect(5.08 mm, 20.32 mm, center: [-21.23 mm, 1.41 mm]) }
+  body = extrude(plan, base.spacer)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

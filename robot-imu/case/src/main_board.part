@@ -1,0 +1,41 @@
+partdown 3
+part "メイン基板" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f6b45"
+  bought
+  designation "robot-imu rev 0.2 メイン基板 (部品実装済み)"
+  use base = part("base.part")
+  let u = base.board / 2
+  let z = base.main_low
+  sketch plan on xy(z) { outline = rect(base.board, base.board) }
+  board = extrude(plan, base.pcb)
+  holes = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [base.pitch, base.pitch]), d: 3.2 mm)
+  // rough: 部品は外形の箱だけ。位置は基板データ、高さは3Dモデルとデータシート
+  sketch imus on board.top { a = repeat(rect(3 mm, 2.5 mm), at: grid(center: [0, 2.75 mm], count: [4, 2], step: [9 mm, 6.5 mm])) }
+  imu = extrude(imus, 0.86 mm)
+  sketch mcu_plan on board.top { a = rect(7 mm, 7 mm, center: [0, -10.5 mm]) }
+  mcu = extrude(mcu_plan, 1.5 mm)
+  sketch can_plan on board.top { a = rect(6 mm, 4.9 mm, center: [-13 mm, 13.7 mm]) }
+  can = extrude(can_plan, 1.75 mm)
+  sketch ldo_plan on board.top { a = rect(2.9 mm, 2.8 mm, center: [12.6 mm, 15.3 mm]) + rect(2.9 mm, 2.8 mm, center: [16.9 mm, 14.5 mm]) }
+  ldo = extrude(ldo_plan, 1.45 mm)
+  sketch button_plan on board.top { a = rect(5.1 mm, 5.1 mm, center: [13.5 mm, -20.9 mm], corner: 1 mm) }
+  button = extrude(button_plan, 1.2 mm)
+  sketch key_plan on board.top { a = circle(d: 2 mm, center: [13.5 mm, -20.9 mm]) }
+  key = extrude(key_plan, 1.5 mm)
+  sketch leds on board.top { a = rect(1.6 mm, 0.8 mm, center: [14.7 mm, -12.5 mm]) + rect(1.6 mm, 0.8 mm, center: [14.7 mm, -14.5 mm]) }
+  led = extrude(leds, 1.1 mm)
+  color imu.top "#26282b"
+  color imu.sides "#26282b"
+  color mcu.top "#26282b"
+  color mcu.sides "#26282b"
+  color can.top "#26282b"
+  color can.sides "#26282b"
+  color ldo.top "#26282b"
+  color ldo.sides "#26282b"
+  color button.top "#c4c8cc"
+  color button.sides "#c4c8cc"
+  color key.top "#26282b"
+  color led.top "#d8462f"
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

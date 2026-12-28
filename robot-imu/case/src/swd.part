@@ -1,0 +1,16 @@
+partdown 3
+part "SWDピン" {
+  material "360 brass"
+  color "#26282b"
+  bought
+  designation "ピンヘッダ 1×5 2.54 mm"
+  use base = part("base.part")
+  let pins = row(from: [-2.7 mm, -21.8 mm], to: [7.46 mm, -21.8 mm], count: 5)
+  sketch plan on xy(base.main_top) { outline = rect(12.7 mm, 2.54 mm, center: [2.38 mm, -21.8 mm]) }
+  body = extrude(plan, 2.54 mm)
+  sketch pin_plan on body.top { a = repeat(rect(0.64 mm, 0.64 mm), at: pins) }
+  pins_up = extrude(pin_plan, 6 mm)
+  color pins_up.top "#d9b24c"
+  color pins_up.sides "#d9b24c"
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

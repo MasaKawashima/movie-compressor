@@ -1,0 +1,14 @@
+partdown 3
+part "USB-C差込口" {
+  material "304 stainless"
+  color "#c9cdd1"
+  bought
+  designation ""
+  use base = part("base.part")
+  let zc = base.main_top + 1.63 mm
+  sketch plan on xz(24.45 mm) { outline = rect(8.94 mm, 3.2 mm, center: [base.usb_x, zc], corner: 1.4 mm) }
+  shell_body = extrude(plan, 7.3 mm, down: true)
+  sketch in_plan on xz(24.45 mm) { outline = rect(8.3 mm, 2.56 mm, center: [base.usb_x, zc], corner: 1.2 mm) - rect(6.7 mm, 0.7 mm, center: [base.usb_x, zc]) }
+  opening = cut(in_plan, depth: 6 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

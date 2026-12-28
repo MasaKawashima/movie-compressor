@@ -1,0 +1,17 @@
+partdown 3
+part "センサ基板" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f6b45"
+  bought
+  designation "robot-imu rev 0.2 センサ基板 (部品実装済み)"
+  use base = part("base.part")
+  sketch plan on xy(base.low_board) { outline = rect(base.board, base.board) }
+  board = extrude(plan, base.pcb)
+  holes = hole(board.top, at: grid(center: [0, 0], count: [2, 2], step: [base.pitch, base.pitch]), d: 3.2 mm)
+  // rough: 部品は外形の箱だけ
+  sketch imus on board.bottom { a = repeat(rect(3 mm, 2.5 mm), at: grid(center: [0, -2.75 mm], count: [4, 2], step: [9 mm, 6.5 mm])) }
+  imu = extrude(imus, 0.86 mm)
+  color imu.bottom "#26282b"
+  color imu.sides "#26282b"
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,89 @@
+partdown 3
+part "ケース上" {
+  material "PLA"
+  color "#e9e4d8"
+  made by print(walls: 3, infill: 30)
+  or made by print(walls: 3, infill: 30), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+
+  use base = part("base.part")
+  param roof = 2.2 mm in 1.8..3 mm "天板の厚さ"
+  param room = 6.4 mm in 6.2..10 mm "メイン基板の上の高さ"
+  param seam_gap = 0.2 mm in 0..0.4 mm "合わせ目の隙間"
+  param slip = 0.15 mm in 0.1..0.3 mm "かみ合わせの遊び (片側)"
+  param pen_d = 4 mm in 3..5 mm "ボタン用の穴"
+
+  let half_board = base.board / 2
+  let half_pitch = base.pitch / 2
+  let ceiling = base.main_top + room
+  let top = ceiling + roof
+  // why: 0.2浮かせて、ねじの力が合わせ目ではなく基板とスペーサーにかかるようにする
+  let rim = base.seam + seam_gap
+  let mouth_w = base.mouth_w
+  let corners = grid(center: [0, 0], count: [2, 2], step: [base.pitch, base.pitch])
+  let button = [13.5 mm, -20.9 mm]
+
+  // 外形
+  sketch outline_plan on xy(rim) { outline = rect(base.outer, base.outer, corner: 2.5 mm) }
+  cap = extrude(outline_plan, top - rim)
+  // 天板の角の面取り
+  top_edge = chamfer(edges(cap.top, cap.sides), 1 mm)
+  // 基板と部品が入る空間
+  sketch pocket_plan on xy(ceiling) { outline = rect(base.inner, base.inner) }
+  pocket = cut(pocket_plan, depth: ceiling - rim)
+  // 下ケースの段が入る溝
+  sketch groove_plan on xy(rim + base.tongue_h) { outline = rect(base.tongue_w + 2 * slip, base.tongue_w + 2 * slip, corner: 1.15 mm) }
+  groove = cut(groove_plan, depth: base.tongue_h)
+  // 四隅の柱。メイン基板をスペーサーに押さえる
+  sketch post_plan on xy(ceiling + 0.5 mm) {
+    pad = circle(d: 5.2 mm, center: [half_pitch, half_pitch]) + rect(3.6 mm, 6.2 mm, center: [half_pitch + 1.8 mm, half_pitch + 0.5 mm]) + rect(6.2 mm, 3.6 mm, center: [half_pitch + 0.5 mm, half_pitch + 1.8 mm])
+    outline = spin(pad, count: 4)
+  }
+  posts = extrude(post_plan, room + 0.5 mm, down: true)
+  // ボタンの上のペン先ガイド
+  sketch guide_plan on xy(ceiling + 0.5 mm) { outline = circle(d: pen_d + 2.8 mm, center: button) }
+  guide = extrude(guide_plan, 4.4 mm, down: true)
+  // XHコネクタの口。横向きのコネクタが壁の外へ出る。縁まで開いているので上からかぶせられる
+  sketch mouth_plan on xy(ceiling) { outline = repeat(rect(mouth_w, 6 mm), at: [[-base.mouth_x, base.outer / 2], [base.mouth_x, base.outer / 2]]) }
+  mouth = cut(mouth_plan, depth: ceiling - rim)
+  // USB-Cの口
+  sketch usb_plan on xy(base.main_top + 1.63 mm + 3.6 mm) { outline = rect(13 mm, 6 mm, center: [base.usb_x, -base.outer / 2 + 1 mm]) }
+  usb = cut(usb_plan, depth: base.main_top + 1.63 mm + 3.6 mm - rim)
+  // 上からの皿ねじ M3
+  screws = hole(cap.top, at: corners, d: base.hole_d, countersink_d: base.head_d)
+  // ペン先で押すボタンの穴
+  button_hole = hole(cap.top, at: button, d: pen_d)
+  // SWDピンの口
+  sketch swd_plan on cap.top { outline = rect(13.6 mm, 3.4 mm, center: [2.38 mm, -21.8 mm], corner: 0.6 mm) }
+  swd = cut(swd_plan, depth: roof + 0.5 mm)
+  // LEDの窓
+  sketch led_plan on cap.top { outline = slot(from: [14.7 mm, -12.6 mm], to: [14.7 mm, -14.4 mm], width: 2.6 mm) }
+  led = cut(led_plan, depth: roof + 0.5 mm)
+  // 彫り込みの文字と軸の向き
+  sketch mark_plan on cap.top {
+    can = text("CAN", height: 2.5 mm, font: bold, at: [-12.45 mm, 16 mm], align: center)
+    uart = text("UART", height: 2.5 mm, font: bold, at: [12.45 mm, 16 mm], align: center)
+    // 三角は1番ピン (5V)
+    pin_can = polygon([[-9.9 mm, 25 mm], [-7.5 mm, 25 mm], [-8.7 mm, 23.6 mm]])
+    pin_u = polygon([[15 mm, 25 mm], [17.4 mm, 25 mm], [16.2 mm, 23.6 mm]])
+    usb_mark = text("USB", height: 2.5 mm, font: bold, at: [-11.5 mm, -24 mm], align: center)
+    swd_mark = text("SWD", height: 2.5 mm, font: bold, at: [-1.2 mm, -19.4 mm], align: center)
+    cal_mark = text("CAL", height: 2.5 mm, font: bold, at: [8 mm, -19.4 mm], align: center)
+    stat_mark = text("STAT", height: 2.5 mm, font: bold, at: [8.4 mm, -12.7 mm], align: center)
+    err_mark = text("ERR", height: 2.5 mm, font: bold, at: [9.2 mm, -16 mm], align: center)
+    // 中心の印はセンサ群の中心 (基板中心から+Yへ2.75)
+    ring_mark = circle(d: 6 mm, center: [0, 2.75 mm]) - circle(d: 4.4 mm, center: [0, 2.75 mm])
+    x_bar = rect(7 mm, 0.9 mm, center: [6.2 mm, 2.75 mm])
+    x_head = polygon([[9 mm, 0.95 mm], [12.4 mm, 2.75 mm], [9 mm, 4.55 mm]])
+    x_mark = text("X", height: 4 mm, font: bold, at: [15.4 mm, 0.75 mm], align: center)
+    y_bar = rect(0.9 mm, 4.6 mm, center: [0, 7.8 mm])
+    y_head = polygon([[-1.8 mm, 10 mm], [1.8 mm, 10 mm], [0, 13.2 mm]])
+    y_mark = text("Y", height: 4 mm, font: bold, at: [-4.4 mm, 9.4 mm], align: center)
+    dot = circle(d: 1.6 mm, center: [0, 2.75 mm])
+  }
+  marks = cut(mark_plan, depth: 0.4 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cap.top, at: [0, 0])
+  frame screw_seats = axis(screws, at: cap.top)
+}

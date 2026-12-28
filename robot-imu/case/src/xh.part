@@ -1,0 +1,13 @@
+partdown 3
+part "XHコネクタ (横型)" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#f1ede0"
+  bought
+  designation "JST S4B-XH-A (XH 4ピン 横型)"
+  // 原点は1番ピン、基板の上面。+Yが差し込み口
+  sketch plan on xy { outline = rect(12.4 mm, 11.5 mm, center: [-3.75 mm, 3.45 mm]) }
+  body = extrude(plan, 6.1 mm)
+  sketch mouth_plan on body.back { outline = rect(10.9 mm, 4.15 mm, center: [3.75 mm, 3.18 mm]) }
+  mouth = cut(mouth_plan, depth: 4.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
