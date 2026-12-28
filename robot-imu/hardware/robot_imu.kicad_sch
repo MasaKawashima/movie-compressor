@@ -2199,7 +2199,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic_MountingPin:Conn_01x04_MountingPin"
+		(symbol "Connector_Generic:Conn_01x04"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -2215,13 +2215,12 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x04_MountingPin"
-				(at 1.27 -7.62 0)
+			(property "Value" "Conn_01x04"
+				(at 0 -7.62 0)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Footprint" ""
@@ -2242,7 +2241,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2260,7 +2259,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -2269,7 +2268,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Conn_01x04_MountingPin_1_1"
+			(symbol "Conn_01x04_1_1"
 				(rectangle
 					(start -1.27 3.81)
 					(end 1.27 -6.35)
@@ -2323,27 +2322,6 @@
 					)
 					(fill
 						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 -7.112)
-						(xy 1.016 -7.112)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "Mounting"
-					(at 0 -6.731 0)
-					(effects
-						(font
-							(size 0.381 0.381)
-						)
 					)
 				)
 				(pin passive line
@@ -2411,24 +2389,6 @@
 						)
 					)
 					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -10.16 90)
-					(length 3.048)
-					(name "MountPin"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "MP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -7148,7 +7108,7 @@
 		(uuid "ce38a381-e52a-5b35-96d0-227145e665e5")
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x04")
 		(at 384.81 54.61 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7172,7 +7132,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 384.81 54.61 0)
 			(effects
 				(font
@@ -7190,7 +7150,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C189895"
+		(property "LCSC" ""
 			(at 384.81 54.61 0)
 			(effects
 				(font
@@ -7210,9 +7170,6 @@
 		)
 		(pin "4"
 			(uuid "d6cd7af0-90bb-5bbe-962e-cc91fd24a33b")
-		)
-		(pin "MP"
-			(uuid "a799dd17-eb69-5c52-9744-920fe1da89cd")
 		)
 		(instances
 			(project "robot_imu"
@@ -7267,19 +7224,8 @@
 		)
 		(uuid "e91ab74e-d4f6-548d-ac9c-659aa12d4172")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 384.81 64.77 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a81e550a-38a9-56b2-9943-b1d274be57ec")
-	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x04")
 		(at 384.81 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7303,7 +7249,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 384.81 90.17 0)
 			(effects
 				(font
@@ -7321,7 +7267,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C189895"
+		(property "LCSC" ""
 			(at 384.81 90.17 0)
 			(effects
 				(font
@@ -7341,9 +7287,6 @@
 		)
 		(pin "4"
 			(uuid "4a20624a-676e-5f0f-a5d9-c9c07bfb0929")
-		)
-		(pin "MP"
-			(uuid "e907ec06-d291-5ae9-ae97-c9430ef8641b")
 		)
 		(instances
 			(project "robot_imu"
@@ -7398,19 +7341,8 @@
 		)
 		(uuid "c9eff231-f760-5f90-87fd-0cf3edc4d4a5")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 384.81 100.33 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f53e7d0c-4c05-53c7-8057-5036ecd82a97")
-	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x04")
 		(at 384.81 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7434,7 +7366,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 384.81 124.46 0)
 			(effects
 				(font
@@ -7452,7 +7384,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C189895"
+		(property "LCSC" ""
 			(at 384.81 124.46 0)
 			(effects
 				(font
@@ -7472,9 +7404,6 @@
 		)
 		(pin "4"
 			(uuid "051cd9c2-6349-5cc3-95b6-e5c7769635b0")
-		)
-		(pin "MP"
-			(uuid "f37f3e1c-f530-580e-97a5-eb6a11962958")
 		)
 		(instances
 			(project "robot_imu"
@@ -7528,17 +7457,6 @@
 			(justify right)
 		)
 		(uuid "2b92d6a8-7518-506f-bf4f-38421e3f514a")
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 384.81 134.62 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "f9601749-1cd1-53fd-ba67-8cbe88395c1c")
 	)
 	(symbol
 		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
@@ -8836,7 +8754,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 435.61 199.39 0)
 			(effects
 				(font
@@ -8897,7 +8815,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 449.58 199.39 0)
 			(effects
 				(font
@@ -8958,7 +8876,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 464.82 199.39 0)
 			(effects
 				(font
@@ -9019,7 +8937,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 480.06 199.39 0)
 			(effects
 				(font
@@ -9080,7 +8998,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 495.3 199.39 0)
 			(effects
 				(font
@@ -9141,7 +9059,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 510.54 199.39 0)
 			(effects
 				(font
@@ -9202,7 +9120,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 524.51 199.39 0)
 			(effects
 				(font
@@ -9263,7 +9181,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 539.75 199.39 0)
 			(effects
 				(font
@@ -9324,7 +9242,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 435.61 219.71 0)
 			(effects
 				(font
@@ -9385,7 +9303,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 449.58 219.71 0)
 			(effects
 				(font
@@ -9446,7 +9364,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 464.82 219.71 0)
 			(effects
 				(font
@@ -9507,7 +9425,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 480.06 219.71 0)
 			(effects
 				(font
@@ -9568,7 +9486,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 495.3 219.71 0)
 			(effects
 				(font
@@ -9629,7 +9547,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 510.54 219.71 0)
 			(effects
 				(font
@@ -9690,7 +9608,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 524.51 219.71 0)
 			(effects
 				(font
@@ -9751,7 +9669,7 @@
 				)
 			)
 		)
-		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3_ISO14580"
 			(at 539.75 219.71 0)
 			(effects
 				(font

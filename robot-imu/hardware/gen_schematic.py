@@ -86,10 +86,10 @@ R, C = "Resistor_SMD:R_0603_1608Metric", "Capacitor_SMD:C_0603_1608Metric"
 C10 = "Capacitor_SMD:C_0805_2012Metric"
 R04, C04 = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric"
 SOT5 = "Package_TO_SOT_SMD:SOT-23-5"
-GH = "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
-GHS = "Connector_Generic_MountingPin:Conn_01x04_MountingPin"
+XH = "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"  # soldered by hand; the right-angle S4B-XH-A has the same holes
+XHS = "Connector_Generic:Conn_01x04"
 SOD = "Diode_SMD:D_SOD-123"
-CAN = {"1": "5V_BUS", "2": "CANH", "3": "CANL", "4": "GND", "MP": "GND"}
+CAN = {"1": "5V_BUS", "2": "CANH", "3": "CANL", "4": "GND"}
 
 PARTS = {
     "U1": ("MCU_ST_STM32G4:STM32G431CBTx", "STM32G431CBT6", "Package_QFP:LQFP-48_7x7mm_P0.5mm", "C529355", (200, 95), {
@@ -111,10 +111,10 @@ PARTS = {
            {"1": "5V_SYS", "2": "GND", "3": "5V_SYS", "5": "3V3_IMU"}),
     "U6": ("Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", "C2827654", (95, 215),
            {"1": "USB_DP", "6": "USB_DP", "3": "USB_DM", "4": "USB_DM", "2": "GND", "5": "VBUS"}),
-    "J1": (GHS, "CAN_A", GH, "C189895", (385, 55), CAN),
-    "J2": (GHS, "CAN_B", GH, "C189895", (385, 90), CAN),
-    "J3": (GHS, "UART", GH, "C189895", (385, 125),
-           {"1": "5V_UART", "2": "UART_TX", "3": "UART_RX", "4": "GND", "MP": "GND"}),
+    "J1": (XHS, "CAN_A", XH, "", (385, 55), CAN),
+    "J2": (XHS, "CAN_B", XH, "", (385, 90), CAN),
+    "J3": (XHS, "UART", XH, "", (385, 125),
+           {"1": "5V_UART", "2": "UART_TX", "3": "UART_RX", "4": "GND"}),
     "J4": ("Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "C165948", (40, 215), {
         **{p: "GND" for p in ("A1", "A12", "B1", "B12", "S1")}, **{p: "VBUS" for p in ("A4", "A9", "B4", "B9")},
         "A5": "CC1", "B5": "CC2", "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM"}),
@@ -134,7 +134,7 @@ PARTS = {
             {"1": "CANH", "2": "TERM"}),
 }
 for i in range(1, 17):  # H1-4 main, H5-8 sensor board, H9-16 universal boards
-    PARTS[f"H{i}"] = ("Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", "",
+    PARTS[f"H{i}"] = ("Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3_ISO14580", "",
                       (435 + 15 * ((i - 1) % 8), 200 + 20 * ((i - 1) // 8)), {})
 
 # Board-to-board header. The sensor board hangs under the main board, turned over about the x axis, so its

@@ -5,6 +5,9 @@
   -----------+-------------      JLCPCB counts four designs. All parts are on the top side.
   universal  | universal
 
+The main board lies upside down on the panel: J1-J3 (CAN, UART) face the saw line, USB-C the panel edge. Parts keep
+5 mm from the left and right panel edges, where the assembly machine holds it.
+
   gen_pcb.py place  -> robot_imu.kicad_pcb (unrouted) + robot_imu.dsn for the autorouter
   gen_pcb.py finish -> imports robot_imu.ses, pours ground, saves robot_imu.kicad_pcb
 Both overwrite the board: hand edits in KiCad are lost. Layers: F signal / In1 GND / In2 signal + 3V3 pours / B signal.
@@ -22,26 +25,27 @@ PCB, DSN, SES = (str(HERE / f"robot_imu.{e}") for e in ("kicad_pcb", "dsn", "ses
 FPLIB = "/usr/share/kicad/footprints"
 SIZE, OX, OY = 100, 100, 50  # panel size and position on the drawing sheet
 W, STEP = 49, 51  # one board, and the distance to the next one
+turned = lambda x, y: (W - x, W - y) if x < W and y < W else (x, y)  # main board to panel
 P = lambda x, y: VECTOR2I(FromMM(OX + x), FromMM(OY + y))
 
-# ref: (x, y, rotation) in mm from the top-left corner, y down
+# ref: (x, y, rotation) in mm, y down. Main board: from its own top-left corner, others: from the panel's
 PLACE = {
-    "J1": (12, 3.3, 180), "J2": (24.5, 3.3, 180), "J3": (37, 3.3, 180),
+    "J1": (15.8, 3.5, 180), "J2": (28.25, 3.5, 180), "J3": (40.7, 3.5, 180),  # 12.4 mm wide each
     "J4": (13, 45.3, 0), "J5": (21.8, 46.3, 90), "SW1": (38, 45.4, 0),
     "U3": (11.5, 10.8, 0), "C11": (6.7, 11.4, 270), "D5": (18, 9.5, 0), "JP1": (22, 8.6, 0), "R1": (22, 11.2, 0),
     "D4": (27, 8.5, 0), "D1": (27, 11.3, 0), "D2": (32.2, 8.5, 0), "C1": (32.2, 11.3, 0),
-    "U4": (37.1, 9.2, 0), "C3": (37.1, 12.3, 0), "U5": (43.1, 10, 0), "C2": (46.5, 10, 90),
-    "C4": (43.1, 12.5, 0), "C5": (43.1, 13.7, 0), "D3": (7.6, 37, 90),
+    "U4": (37.1, 9.2, 0), "C3": (37.1, 12.3, 0), "U5": (41.4, 10, 0), "C2": (41.4, 12.5, 0),
+    "C4": (41.4, 13.6, 0), "C5": (41.4, 14.7, 0), "D3": (7.6, 37, 90),
     "U1": (24.5, 35, 180), "U6": (13, 36.6, 90), "R4": (9.8, 37.7, 90), "R5": (16.2, 37.9, 90),
     "Y1": (33.5, 35.8, 90), "C14": (36.5, 34.5, 90), "C15": (36.5, 37.1, 90), "C13": (31.7, 31.6, 0),
     "R2": (36, 29.8, 0), "R3": (36, 31.5, 0),
-    "D6": (41.5, 37, 0), "R6": (45.5, 37, 0), "D7": (41.5, 39, 0), "R7": (45.5, 39, 0),
+    "D6": (39.2, 37, 0), "R6": (42.4, 37, 0), "D7": (39.2, 39, 0), "R7": (42.4, 39, 0),
     "C7": (21.3, 28.8, 90), "C12": (23.4, 28.8, 90), "C10": (24.4, 28.8, 90),  # VDD, VDDA, VREF+
     "C8": (18.2, 37.2, 90), "C9": (27.2, 41.2, 0), "C6": (30.6, 38.2, 90),    # VDD, VDD, VBAT
     "J6": (2, 14.2, 0), "J7": (STEP + 2, W - 14.2 - 7 * 2.54, 0), "C36": (STEP + 8, 14, 0),
 }
 for n in range(16):
-    PLACE[f"H{n + 1}"] = (n // 4 % 2 * STEP + 3.5 + 42 * (n % 2), n // 8 * STEP + 3.5 + 42 * (n % 4 // 2), 0)
+    PLACE[f"H{n + 1}"] = (n // 4 % 2 * STEP + 3 + 43 * (n % 2), n // 8 * STEP + 3 + 43 * (n % 4 // 2), 0)
 for k in range(8):
     PLACE[f"RP{k + 1}"] = (11.5 + 2.3 * (k // 4), 30 + 1.1 * (k % 4), 0)
     x, y = 11 + 9 * (k % 4), 18.5 + 6.5 * (k // 4)
@@ -49,13 +53,14 @@ for k in range(8):
     PLACE[f"U{10 + k}"], PLACE[f"U{20 + k}"] = (x, y, 0), (STEP + x, W - y, 0)
     PLACE[f"C{20 + k}"], PLACE[f"RS{1 + k}"] = (x + 4.5, y - 0.55, 0), (x + 4.5, y + 0.55, 0)
     PLACE[f"C{28 + k}"], PLACE[f"RS{9 + k}"] = (STEP + x + 4.5, W - y - 0.55, 0), (STEP + x + 4.5, W - y + 0.55, 0)
-FIDUCIALS = (44.5, 30), (STEP + 43, 8), (STEP + 43, 41)
+FIDUCIALS = (43, 30), (STEP + 43, 8), (STEP + 43, 41)
 
 M = 0.5  # copper to board edge
 square = lambda x: [(x + M, M), (x + W - M, M), (x + W - M, W - M), (x + M, W - M)]
 MAIN, SENSOR = square(0), square(STEP)
 LABELS = [  # text, x, y, size. J1-J3 are rotated: pin 1 (5V) is the rightmost pin
-    ("CAN G L H 5V", 12, 7.0, 0.8), ("CAN G L H 5V", 24.5, 6.9, 0.8), ("UART G R T 5V", 37, 7.0, 0.8),
+    *((text, PLACE[ref][0] - dx, 6.75 if dx < 9 else 6.95, 0.8) for ref, names in (("J1", "5V H L G CAN"), ("J2", "5V H L G CAN"), ("J3", "5V T R G UART"))
+      for text, dx in zip(names.split(), (0, 2.5, 5, 7.5, 9.6))),
     ("3V3 DIO CLK RST GND", 26.9, 44, 0.8), ("5V ONLY", 3.7, 9, 0.8), ("TERM", 22, 12.8, 0.8),
     ("robot imu 0.2", 43, 32.4, 0.8), ("X ->", 43, 34.4, 1.0),
     ("robot imu 0.2 sensor board", STEP + 24.5, 6, 1.0), ("mount under the main board, parts facing down", STEP + 24.5, 41, 0.8),
@@ -99,14 +104,23 @@ def place():
         lib, name = fp_id.split(":")
         fp = pcbnew.FootprintLoad(f"{FPLIB}/{lib}.pretty", name)
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
+        if ref[0] == "H" or ref in ("J1", "J2", "J3"):  # exact outlines: three connectors just fit between the screw heads
+            for g in [g for g in fp.GraphicalItems() if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd)]:
+                fp.Delete(g)
+            c = pcbnew.PCB_SHAPE(fp, pcbnew.SHAPE_T_CIRCLE if ref[0] == "H" else pcbnew.SHAPE_T_RECT)
+            c.SetStart(pcbnew.VECTOR2I_MM(0, 0) if ref[0] == "H" else pcbnew.VECTOR2I_MM(-2.45, -2.35))
+            c.SetEnd(pcbnew.VECTOR2I_MM(2.75, 0) if ref[0] == "H" else pcbnew.VECTOR2I_MM(9.95, 3.4))
+            c.SetLayer(pcbnew.F_CrtYd), c.SetWidth(FromMM(0.05))
+            fp.Add(c)
         fp.SetReference(ref), fp.SetValue(value)
         fp.SetPath(pcbnew.KIID_PATH(f"/{uid(ref)}"))
         fp.SetField("LCSC", lcsc)
         fp.GetFieldByName("LCSC").SetVisible(False)
         names = {} if sym[0] == "@" else {p[0]: p[5] for p in lib_pins(flat(sym))}
         x, y, rot = PLACE[ref]
+        rot += 180 * (turned(x, y) != (x, y))
         b.Add(fp)
-        fp.SetPosition(P(x, y))
+        fp.SetPosition(P(*turned(x, y)))
         fp.SetOrientationDegrees(rot)
         fp.Reference().SetVisible(False)
         if ref[0] == "J" and not lcsc:  # pin headers are soldered by hand
@@ -124,7 +138,8 @@ def place():
     b.Add(r)
     for text, x, y, size in LABELS:
         t = pcbnew.PCB_TEXT(b)
-        t.SetText(text), t.SetPosition(P(x, y)), t.SetLayer(pcbnew.F_SilkS)
+        t.SetText(text), t.SetPosition(P(*turned(x, y))), t.SetLayer(pcbnew.F_SilkS)
+        t.SetKeepUpright(False), t.SetTextAngleDegrees(180 * (turned(x, y) != (x, y)))
         if text == "CUT" and x == 50:
             t.SetTextAngleDegrees(90)
         t.SetTextSize(VECTOR2I(FromMM(size), FromMM(size))), t.SetTextThickness(FromMM(size * 0.15))
@@ -135,7 +150,7 @@ def place():
     for n, (x, y) in enumerate(FIDUCIALS):
         fp = pcbnew.FootprintLoad(f"{FPLIB}/Fiducial.pretty", "Fiducial_1mm_Mask2mm")
         fp.SetFPID(pcbnew.LIB_ID("Fiducial", "Fiducial_1mm_Mask2mm"))
-        board_only(b, fp, f"FID{n + 1}", x, y)
+        board_only(b, fp, f"FID{n + 1}", *turned(x, y))
     for n in range(2):
         universal(b, f"UB{n + 1}", n * STEP, STEP)
     zone(b, "GND", In1_Cu, MAIN), zone(b, "B_GND", In1_Cu, SENSOR)
@@ -143,7 +158,7 @@ def place():
         keepout(b, (F_Cu, In1_Cu, In2_Cu, B_Cu), (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2)
     for ref, (x, y, _) in PLACE.items():
         if ref[0] == "U" and len(ref) == 3:  # nothing under the sensors
-            keepout(b, (F_Cu,), x, y)
+            keepout(b, (F_Cu,), *turned(x, y))
     b.Save(PCB)
     assert pcbnew.ExportSpecctraDSN(b, DSN)
 
@@ -170,7 +185,7 @@ def universal(b, ref, x0, y0, n=18, pitch=2.54):
     for i in range(n):
         for j in range(n):
             x, y = first + pitch * i, first + pitch * j
-            if min(abs(x - 3.5), abs(x - 45.5)) ** 2 + min(abs(y - 3.5), abs(y - 45.5)) ** 2 < 4.4 ** 2:
+            if min(abs(x - 3), abs(x - 46)) ** 2 + min(abs(y - 3), abs(y - 46)) ** 2 < 4.4 ** 2:
                 continue
             pad = pcbnew.PAD(fp)
             pad.SetAttribute(pcbnew.PAD_ATTRIB_PTH), pad.SetLayerSet(pad.PTHMask()), pad.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
@@ -216,8 +231,8 @@ def finish():
     for layer in (F_Cu, B_Cu):
         zone(b, "GND", layer, MAIN), zone(b, "B_GND", layer, SENSOR)
     zone(b, "3V3", In2_Cu, MAIN), zone(b, "B_3V3", In2_Cu, SENSOR)
-    zone(b, "3V3_IMU", In2_Cu, [(8, 14), (40.8, 14), (40.8, 7.5), (48.5, 7.5), (48.5, 27.4), (16, 27.4), (16, 34), (8, 34),
-                                (8, 15.4), (3.4, 15.4), (3.4, 13), (8, 13)], 1)
+    zone(b, "3V3_IMU", In2_Cu, [turned(*p) for p in ((8, 14), (40.8, 14), (40.8, 7.5), (48.5, 7.5), (48.5, 27.4), (16, 27.4), (16, 34), (8, 34),
+                                (8, 15.4), (3.4, 15.4), (3.4, 13), (8, 13))], 1)
     b.BuildConnectivity()
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(PCB)
