@@ -12,6 +12,11 @@ namespace rimu {
 
 constexpr uint16_t kDefaultCanBase = 0x150;  // clear of RoboMaster motor IDs (0x1FE-0x20B, 0x2FE, 0x2FF)
 
+// Commands to the IMU: ID base + 8, first byte selects.
+constexpr uint16_t kCanCommandOffset = 8;
+constexpr uint8_t kCanSetYaw = 1;       // followed by int32, 0.0001 deg
+constexpr uint8_t kCanRecalibrate = 2;  // robot must be at rest; the yaw restarts at 0
+
 enum Status : uint8_t { kCalibrated = 1, kStationary = 2, kSensorError = 4 };
 
 struct Sample {

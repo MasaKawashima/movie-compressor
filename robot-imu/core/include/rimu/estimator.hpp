@@ -96,6 +96,8 @@ class Estimator {
     resetWindow();
   }
 
+  void setGyroScale(Vec3 scale) { c_.gyro_scale = scale; }
+
   bool calibrated() const { return calibrated_; }
   bool stationary() const { return stationary_; }
   Quat attitude() const {
