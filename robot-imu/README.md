@@ -35,7 +35,7 @@
 ### 発注 (`hardware/fab/`)
 
 1. `gerbers.zip` をアップロードし、4層・100×100 mm・**Different Design 1**・Delivery Format **Single PCB** を選ぶ
-2. PCB Assemblyで **Standard** / Top side / 2枚を選び、`bom.csv` と `cpl.csv` を入れる (LSM6DSV16XはEconomicでは実装できない)
+2. PCB Assemblyで **Standard** / Top side / 2枚を選び、`bom.csv` と `cpl.csv` を入れる (LSM6DSV16XはEconomicでは実装できない)。**Edge Rails/Fiducialsは「Added by Customer」にする** (既定の「Added by JLCPCB」だと110×100 mmになり、基板代が$8から$31.80に上がる。2026-12-28の見積もり画面)。左右5 mmに実装部品はなく、フィデューシャルも基板上にある
 3. プレビューで部品の向きを確認する。JLCPCBの部品ライブラリと重ねて回転と原点を補正済み (`export_jlc.py` の `JLC` 表) なので、1番ピンの印がシルクと合っているはず。**合わなければ発注せず、部品番号を替えたときも表を見直す** (同じパッケージでも品番で向きが違う)
 
 **スリット、ミシン目、Vカットを足さない。** 足すと[4デザイン扱いになり追加料金がかかる](https://jlcpcb.com/help/article/different-design-in-your-pcb-files)。1デザイン扱いになるかは最終的にJLCPCBの審査で決まるので、支払い前に問い合わせるとよい。
