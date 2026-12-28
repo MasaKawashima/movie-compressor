@@ -86,7 +86,7 @@ R, C = "Resistor_SMD:R_0603_1608Metric", "Capacitor_SMD:C_0603_1608Metric"
 C10 = "Capacitor_SMD:C_0805_2012Metric"
 R04, C04 = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric"
 SOT5 = "Package_TO_SOT_SMD:SOT-23-5"
-XH = "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"  # soldered by hand; the right-angle S4B-XH-A has the same holes
+XH = "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal"  # soldered by hand; the vertical B4B-XH-A has the same holes
 XHS = "Connector_Generic:Conn_01x04"
 SOD = "Diode_SMD:D_SOD-123"
 CAN = {"1": "5V_BUS", "2": "CANH", "3": "CANL", "4": "GND"}
@@ -111,8 +111,7 @@ PARTS = {
            {"1": "5V_SYS", "2": "GND", "3": "5V_SYS", "5": "3V3_IMU"}),
     "U6": ("Power_Protection:USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", "C2827654", (95, 215),
            {"1": "USB_DP", "6": "USB_DP", "3": "USB_DM", "4": "USB_DM", "2": "GND", "5": "VBUS"}),
-    "J1": (XHS, "CAN_A", XH, "", (385, 55), CAN),
-    "J2": (XHS, "CAN_B", XH, "", (385, 90), CAN),
+    "J1": (XHS, "CAN", XH, "", (385, 55), CAN),
     "J3": (XHS, "UART", XH, "", (385, 125),
            {"1": "5V_UART", "2": "UART_TX", "3": "UART_RX", "4": "GND"}),
     "J4": ("Connector:USB_C_Receptacle_USB2.0_16P", "USB-C", "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "C165948", (40, 215), {

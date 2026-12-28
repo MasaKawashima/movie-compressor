@@ -7124,7 +7124,7 @@
 				)
 			)
 		)
-		(property "Value" "CAN_A"
+		(property "Value" "CAN"
 			(at 384.81 45.27 0)
 			(effects
 				(font
@@ -7132,7 +7132,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal"
 			(at 384.81 54.61 0)
 			(effects
 				(font
@@ -7226,123 +7226,6 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
-		(at 384.81 90.17 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "0337ee73-c64c-5f1e-8564-f03e24149ad9")
-		(property "Reference" "J2"
-			(at 384.81 78.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "CAN_B"
-			(at 384.81 80.83 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
-			(at 384.81 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 384.81 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 384.81 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6a28986a-6777-5398-986c-950dfbee9c35")
-		)
-		(pin "2"
-			(uuid "2f44e158-8a9c-56e6-816c-a4b61f7bbfdc")
-		)
-		(pin "3"
-			(uuid "34e9a608-8225-5459-8167-ac8aa81206de")
-		)
-		(pin "4"
-			(uuid "4a20624a-676e-5f0f-a5d9-c9c07bfb0929")
-		)
-		(instances
-			(project "robot_imu"
-				(path "/096b5449-10a2-5aa9-bc15-69479ca87fa0"
-					(reference "J2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(global_label "5V_BUS"
-		(shape passive)
-		(at 379.73 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9aa64a86-4946-5e07-90d1-b9294f4b4e6f")
-	)
-	(global_label "CANH"
-		(shape passive)
-		(at 379.73 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7be08dff-c7ef-591c-beae-073346a4fb3c")
-	)
-	(global_label "CANL"
-		(shape passive)
-		(at 379.73 92.71 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c118e4f6-d3ea-5d4a-83bd-d5abd3adc951")
-	)
-	(global_label "GND"
-		(shape passive)
-		(at 379.73 95.25 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "c9eff231-f760-5f90-87fd-0cf3edc4d4a5")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
 		(at 384.81 124.46 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7366,7 +7249,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal"
 			(at 384.81 124.46 0)
 			(effects
 				(font

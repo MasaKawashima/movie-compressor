@@ -5,12 +5,13 @@
   -----------+-------------      JLCPCB counts four designs. All parts are on the top side.
   universal  | universal
 
-The main board lies upside down on the panel: J1-J3 (CAN, UART) face the saw line, USB-C the panel edge. Parts keep
+The main board lies upside down on the panel: J1 and J3 (CAN, UART) face the saw line, USB-C the panel edge. Parts keep
 5 mm from the left and right panel edges, where the assembly machine holds it.
 
   gen_pcb.py place  -> robot_imu.kicad_pcb (unrouted) + robot_imu.dsn for the autorouter
   gen_pcb.py finish -> imports robot_imu.ses, pours ground, saves robot_imu.kicad_pcb
-Both overwrite the board: hand edits in KiCad are lost. Layers: F signal / In1 GND / In2 signal + 3V3 pours / B signal.
+Both overwrite the board: hand edits in KiCad are lost. robot_imu.kicad_pcb is ahead of robot_imu.ses: the second CAN
+connector (J2) was removed from the routed board by hand, so route again after `place`. Layers: F signal / In1 GND / In2 signal + 3V3 pours / B signal.
 """
 import sys
 from pathlib import Path
@@ -30,7 +31,7 @@ P = lambda x, y: VECTOR2I(FromMM(OX + x), FromMM(OY + y))
 
 # ref: (x, y, rotation) in mm, y down. Main board: from its own top-left corner, others: from the panel's
 PLACE = {
-    "J1": (15.8, 3.5, 180), "J2": (28.25, 3.5, 180), "J3": (40.7, 3.5, 180),  # 12.4 mm wide each
+    "J1": (15.8, 3.5, 180), "J3": (40.7, 3.5, 180),  # 12.4 mm wide each
     "J4": (13, 45.3, 0), "J5": (21.8, 46.3, 90), "SW1": (38, 45.4, 0),
     "U3": (11.5, 10.8, 0), "C11": (6.7, 11.4, 270), "D5": (18, 9.5, 0), "JP1": (22, 8.6, 0), "R1": (22, 11.2, 0),
     "D4": (27, 8.5, 0), "D1": (27, 11.3, 0), "D2": (32.2, 8.5, 0), "C1": (32.2, 11.3, 0),
@@ -58,8 +59,8 @@ FIDUCIALS = (43, 30), (STEP + 43, 8), (STEP + 43, 41)
 M = 0.5  # copper to board edge
 square = lambda x: [(x + M, M), (x + W - M, M), (x + W - M, W - M), (x + M, W - M)]
 MAIN, SENSOR = square(0), square(STEP)
-LABELS = [  # text, x, y, size. J1-J3 are rotated: pin 1 (5V) is the rightmost pin
-    *((text, PLACE[ref][0] - dx, 6.75 if dx < 9 else 6.95, 0.8) for ref, names in (("J1", "5V H L G CAN"), ("J2", "5V H L G CAN"), ("J3", "5V T R G UART"))
+LABELS = [  # text, x, y, size. J1 and J3 are rotated: pin 1 (5V) is the rightmost pin
+    *((text, PLACE[ref][0] - dx, 6.75 if dx < 9 else 6.95, 0.8) for ref, names in (("J1", "5V H L G CAN"), ("J3", "5V T R G UART"))
       for text, dx in zip(names.split(), (0, 2.5, 5, 7.5, 9.6))),
     ("3V3 DIO CLK RST GND", 26.9, 44, 0.8), ("5V ONLY", 3.7, 9, 0.8), ("TERM", 22, 12.8, 0.8),
     ("robot imu 0.2", 43, 32.4, 0.8), ("X ->", 43, 34.4, 1.0),
@@ -104,12 +105,13 @@ def place():
         lib, name = fp_id.split(":")
         fp = pcbnew.FootprintLoad(f"{FPLIB}/{lib}.pretty", name)
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
-        if ref[0] == "H" or ref in ("J1", "J2", "J3"):  # exact outlines: three connectors just fit between the screw heads
-            for g in [g for g in fp.GraphicalItems() if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd)]:
+        if ref[0] == "H" or ref in ("J1", "J3"):  # exact outlines: the connectors just fit beside the screw heads
+            for g in [g for g in fp.GraphicalItems() if g.GetLayer() in (pcbnew.F_CrtYd, pcbnew.B_CrtYd)
+                      or ref[0] == "J" and g.GetLayer() == pcbnew.F_SilkS and g.GetBoundingBox().GetBottom() > FromMM(3.2)]:  # past the edge
                 fp.Delete(g)
             c = pcbnew.PCB_SHAPE(fp, pcbnew.SHAPE_T_CIRCLE if ref[0] == "H" else pcbnew.SHAPE_T_RECT)
             c.SetStart(pcbnew.VECTOR2I_MM(0, 0) if ref[0] == "H" else pcbnew.VECTOR2I_MM(-2.45, -2.35))
-            c.SetEnd(pcbnew.VECTOR2I_MM(2.75, 0) if ref[0] == "H" else pcbnew.VECTOR2I_MM(9.95, 3.4))
+            c.SetEnd(pcbnew.VECTOR2I_MM(2.75, 0) if ref[0] == "H" else pcbnew.VECTOR2I_MM(9.95, 9.25))
             c.SetLayer(pcbnew.F_CrtYd), c.SetWidth(FromMM(0.05))
             fp.Add(c)
         fp.SetReference(ref), fp.SetValue(value)
