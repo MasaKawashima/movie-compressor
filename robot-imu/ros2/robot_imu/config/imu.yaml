@@ -1,0 +1,10 @@
+robot_imu:
+  ros__parameters:
+    port: /dev/robot_imu     # USB, see udev/99-robot-imu.rules. UART: /dev/serial0
+    baud: 921600             # UART only
+    frame_id: imu_link
+    # Standard deviations for the covariances. Estimates, not measurements: tune on the real robot.
+    tilt_stddev: 0.02        # rad
+    yaw_stddev: 0.01         # rad
+    gyro_stddev: 0.001       # rad/s
+    accel_stddev: 0.05       # m/s^2

@@ -2,7 +2,7 @@
 
 高専ロボコン / CoRE 向けの6軸IMU基板。目標性能はソニーのSPRESENSE用マルチIMU Add-onボード CXD5602PWBIMU1J。
 
-**状態: 回路図、基板データ (rev 0.1)、姿勢推定ライブラリ、STM32ファームまで。ROS 2ノードは未着手。基板は未製造で、ファームはエミュレータでしか動かしていない。**
+**状態: 回路図、基板データ (rev 0.1)、姿勢推定ライブラリ、STM32ファーム、ROS 2ノードまで。基板は未製造で、ソフトは模擬環境でしか動かしていない。**
 
 | | CXD5602PWBIMU1J (販売店・報道の値) | 本機 |
 |---|---|---|
@@ -84,6 +84,34 @@ UART (921600 bps) / USBは同じ32バイト + CRC16をCOBSで符号化したも�
 
 LED: STATは校正中に点滅、終わると点灯。ERRはセンサの欠け・異常、または同期できていないとき点灯。
 
+## ROS 2 (Raspberry Pi)
+
+HumbleとJazzyでビルドとテストをした (x86のみ。Raspberry Pi上では未確認)。
+
+```sh
+cd ~/ros2_ws/src && git clone https://github.com/MasaKawashima/movie-compressor
+cd ~/ros2_ws && rosdep install --from-paths src/movie-compressor/robot-imu/ros2 -yi
+colcon build --packages-select robot_imu && source install/setup.bash
+sudo cp src/movie-compressor/robot-imu/ros2/robot_imu/udev/99-robot-imu.rules /etc/udev/rules.d/
+sudo udevadm control --reload && sudo udevadm trigger   # USBで /dev/robot_imu ができる
+ros2 launch robot_imu imu.launch.py                      # UARTなら port:=/dev/serial0 を付ける
+```
+
+| 名前 | 型 | 内容 |
+|---|---|---|
+| `imu/data` | sensor_msgs/Imu | 姿勢、角速度、加速度 (重力を含む)。200 Hz |
+| `imu/yaw` | std_msgs/Float64 | ヨー角 [rad]。±πで折り返さない |
+| `/diagnostics` | diagnostic_msgs/DiagnosticArray | 受信レート、欠落、校正中、センサ異常 |
+| `/robot_imu/zero_yaw` | std_srvs/Trigger | ヨー角を0にする |
+| `/robot_imu/calibrate` | std_srvs/Trigger | 再校正 (静止して呼ぶ) |
+
+- **校正が終わるまで `imu/data` と `imu/yaw` は出ない。** 出ないときは `/diagnostics` を見る
+- サービスの `success` は指令を送れたという意味で、IMU側の完了は確認しない
+- USBを抜き差ししても自動でつなぎ直す
+- 共分散 (`config/imu.yaml`) は推定値。実機で調整する
+- `frame_id` は `imu_link`。ロボット本体との位置関係 (TF) は別途 `static_transform_publisher` などで出す
+- UARTを使うときは、Pi側でシリアルコンソールを無効にする
+
 ## ファームの書き込み
 
 ```sh
@@ -106,6 +134,7 @@ cmake --build build-fw          # gcc-arm-none-eabi が必要。依存ライブ�
 
 ```sh
 python3 firmware/test/emulate.py build-fw/robot_imu.elf   # 書き込むELFそのものを模擬センサ16個で動かす (約1分)
+colcon test --packages-select robot_imu                   # ROS 2ノードを模擬基板につないで動かす (ワークスペースで実行)
 cmake -S core -B build && cmake --build build && ctest --test-dir build --output-on-failure
 python3 hardware/gen_schematic.py   # 回路図の再生成 (KiCad 9)。KiCad上での手直しは上書きされる
 # 基板: 配置をやり直すときだけ。手配線も含めて上書きされる。
